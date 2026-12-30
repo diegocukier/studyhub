@@ -2,7 +2,7 @@
 // Um objeto por aparelho (o id é um segredo criado no aparelho) e um para a chave de envio.
 import { DurableObject } from 'cloudflare:workers';
 import { envia, criaChave } from './push.js';
-import PEDIDO from './pedido.js'; // temporário
+import { ultimoPedido, ativo } from './pedido.js'; // temporário
 
 // temporário: texto usado quando o aparelho ainda não tem um aviso desse tipo na lista
 const EXEMPLO = {
@@ -88,10 +88,17 @@ export class Avisos extends DurableObject {
 }
 
 export default {
-  async scheduled(ev, env) { // temporário: roda a cada minuto
-    if (!EXEMPLO[PEDIDO.tipo] || Date.now() > Date.parse(PEDIDO.ate)) return;
+  async scheduled(ev, env) { // temporário: olha os pedidos a cada 4 s durante o minuto
     const o = n => env.AVISOS.get(env.AVISOS.idFromName(n));
-    for (const id of await o('registro').pega(PEDIDO.n)) await o('ap:' + id).testa(PEDIDO.tipo, PEDIDO.n);
+    for (let i = 0, ult = 0; i < 14 && ativo(); i++) {
+      if (i) await new Promise(r => setTimeout(r, 4000));
+      try {
+        const p = await ultimoPedido();
+        if (!p || p.n <= ult || !Object.hasOwn(EXEMPLO, p.tipo)) continue;
+        ult = p.n;
+        for (const id of await o('registro').pega(p.n)) await o('ap:' + id).testa(p.tipo, p.n);
+      } catch (e) { console.log('pedido', e.message) }
+    }
   },
   async fetch(req, env) {
     const u = new URL(req.url), obj = n => env.AVISOS.get(env.AVISOS.idFromName(n));

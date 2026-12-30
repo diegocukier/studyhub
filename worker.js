@@ -59,7 +59,7 @@ export class Avisos extends DurableObject {
   async nota(k, v) { await this.ctx.storage.put('d:' + k, v) }
   async estado() { return { aparelhos: (await this.ctx.storage.list({ prefix: 'r:' })).size, ultimo: await this.ctx.storage.get('ultimo') || 0, ...Object.fromEntries([...(await this.ctx.storage.list({ prefix: 'd:' }))].map(([k, v]) => [k.slice(2), v])) } }
   async testa(tipo, n) {
-    const x = (await this.ctx.storage.get('lista') || []).find(i => i.tag.startsWith(tipo + '-')), [titulo, corpo, hash] = x ? [x.titulo, x.corpo, x.hash] : EXEMPLO[tipo];
+    const x = (await this.ctx.storage.get('lista') || []).find(i => tipo !== 'semana' && i.tag.startsWith(tipo + '-')), [titulo, corpo, hash] = x ? [x.titulo, x.corpo, x.hash] : EXEMPLO[tipo];
     const s = await this.manda({ titulo, corpo, hash, tag: 'teste-' + n });
     return s;
   }

@@ -50,7 +50,7 @@ nav a[aria-current]{color:var(--ac)}
 .grid .h.now{background:var(--ac);color:#101216;border-radius:8px}.grid .h.now b{color:#101216}
 .grid .t{font-size:13px;color:var(--mute);line-height:1.2;padding-top:6px}
 .cell{border:0;border-radius:8px;min-height:62px;padding:4px 2px;background:var(--pn);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 15px/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif;overflow-wrap:anywhere;text-align:center;width:100%}
-.tt{margin-top:4px}.col{position:relative}.col>*{position:absolute}.col .cell{min-height:0;overflow:hidden;padding:2px 0}.col .t{padding-top:2px}.cell.off{opacity:.35}.cell small{font-size:13px;font-weight:600}
+.tt{margin-top:12px}.col{position:relative}.col>*{position:absolute}.col .cell{min-height:0;overflow:hidden;padding:2px 0}.col .t{right:6px;padding:0;line-height:1;text-align:right;transform:translateY(calc(-50% - 1.5px))}.cell.off{opacity:.35}.cell small{font-size:13px;font-weight:600}
 .cell.f{background:var(--bg)!important;color:var(--bad)!important;border:2px solid var(--bad)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:22px}
 .tile{display:block;background:var(--pn);border-radius:14px;padding:16px;color:inherit;text-decoration:none}
@@ -84,11 +84,13 @@ a{color:var(--ac)}
 #aviso{position:fixed;top:calc(12px + env(safe-area-inset-top,0));left:16px;right:16px;max-width:520px;margin:auto;z-index:9;background:var(--bad);color:#101216;font-weight:600;border-radius:12px;padding:12px 14px}
 @media(max-width:480px){.wrap{padding:14px 16px}.grid{gap:3px}.cell{font-size:13px;padding:4px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#sv{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0));max-width:520px;margin:auto;z-index:6;display:flex;align-items:center;gap:8px;background:#2a2f39;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 8px 24px #0008}#sv[hidden]{display:none}#sv p{flex:1;font-weight:600;font-size:15px;line-height:1.25}body.ras{padding-bottom:calc(164px + env(safe-area-inset-bottom,0))}
 </style>
 </head>
 <body>
 <div class="wrap"><div id="note" role="status"></div><main id="app"></main></div>
 <nav id="nav" aria-label="Áreas"></nav>
+<div id="sv" role="region" aria-label="Mudanças não salvas" hidden><p>Mudanças não salvas</p><button class="btn" data-a="descarta">Descartar</button><button class="btn pri" data-a="grava">Salvar</button></div>
 <div id="aviso" role="alert" hidden></div>
 <dialog id="dlg"></dialog>
 <script>
@@ -245,6 +247,7 @@ ajustes(s){const c=(k,l,t='text',x='')=>`<label class="fl">${l}<input type="${t}
 <section><h2>Aulas</h2><div class="form">${c('dur','Duração da aula (minutos)','text','inputmode="numeric"')}<label class="fl">Linhas da grade<select id="c-sep" data-c="sep">${[[30,'De 30 em 30 min'],[60,'De 1 em 1h'],[120,'De 2 em 2h'],[180,'De 3 em 3h'],[240,'De 4 em 4h']].map(([v,l])=>`<option value="${v}" ${v===cfg.sep?'selected':''}>${l}</option>`).join('')}</select></label><p class="sm mute">Cada aula pode começar em qualquer hora. Escolha a hora em Grade.</p></div></section>
 <section><h2>Notas</h2><div class="two">${c('media','Média para passar','text',n)}${c('max','Nota máxima','text',n)}</div></section>
 ${porMateria(s)}
+<div class="act"><button class="btn" data-a="padrao">Voltar ao padrão</button></div>
 <section><h2>Seus dados</h2><p class="mute">Tudo fica salvo só neste aparelho. Faça um backup de vez em quando e antes de trocar de celular.</p><div class="act"><button class="btn" data-a="exp">Fazer backup</button><button class="btn" data-a="imp">Restaurar backup</button></div></section>`}};
 /* ---------- avisos: a lista é montada aqui, a partir da grade; o servidor só guarda e envia na hora ---------- */
 const ms=(d,min)=>{const x=dt(d);x.setHours(0,min,0,0);return x.getTime()};
@@ -278,7 +281,7 @@ const quando=t=>{const d=new Date(t);return brw(iso(d))+', '+String(d.getHours()
 function resumoAv(){if(!env.on)return 'Desligados. Toque para ativar';if(erroAv)return erroAv;const x=geraAvisos()[0];return x?`Próximo: ${quando(x.t)}, ${x.titulo}`:'Ligados. Nada marcado por enquanto'}
 function agendaEnvio(){if(!env.on)return;env.pend=true;gEnv();clearTimeout(tEnv);tEnv=setTimeout(enviaAv,1500)}
 async function enviaAv(){
- if(!env.on)return;if(enviando){denovo=true;return}enviando=true;clearTimeout(tEnv);
+ if(!env.on||ras)return;if(enviando){denovo=true;return}enviando=true;clearTimeout(tEnv);
  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
   if(!sub||Notification.permission!=='granted'){env.on=false;gEnv();erroAv='';render2();return}
   await api('avisos',{id:env.id,sub:sub.toJSON(),lista:geraAvisos()});env.pend=denovo;env.em=Date.now();gEnv();erroAv=''}
@@ -298,7 +301,6 @@ async function ligaAv(b){
  render()}
 const ACAV={
  avLiga:ligaAv,
- async avTeste(b){b.disabled=true;try{const r=await api('teste',{id:env.id});b.textContent=r.ok?'Aviso enviado':'Não chegou a ser enviado';if(!r.ok)avisa('O serviço de avisos recusou o envio. Desligue e ative de novo.')}catch(e){b.disabled=false;avisa('Sem contato com o servidor de avisos.')}},
  avDesliga(){confirma('Desligar todos os avisos?','O servidor apaga a lista de avisos deste aparelho. Seus horários escolhidos continuam aqui.',()=>{const id=env.id;(async()=>{try{await api('desligar',{id})}catch(e){return avisa('Não consegui apagar a lista do servidor. Tente de novo com internet.')}
    try{await(await(await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe()}catch(e){}env={};gEnv();render()})()})},
  matr(b){const D=cfg.av.matr.datas,a=D.find(x=>x.id===b.dataset.id),n=a||{n:'',i:'',f:''};form(a?'Editar período':'Novo período de matrícula',[{k:'n',l:'Nome',v:n.n,n:60,x:'placeholder="Alteração de matrícula"'},{k:'i',l:'Primeiro dia',t:'date',v:n.i},{k:'f',l:'Último dia',t:'date',v:n.f}],v=>{
@@ -315,7 +317,7 @@ T.avisos=s=>{const a=cfg.av,ok=env.on;
  else if(!temPush())st='<b>Este aparelho não recebe avisos</b><p class="mute">No iPhone, é preciso ter o iOS 16.4 ou mais novo.</p>';
  else if(Notification.permission==='denied')st='<b>Os avisos estão bloqueados</b><p class="mute">No iPhone, abra Ajustes, Notificações, StudyHub e ligue Permitir Notificações.</p>';
  else if(!ok)st='<b>Os avisos estão desligados</b><p class="mute">Ao ativar, o horário e o texto de cada aviso vão para o servidor do app, que envia na hora certa. O resto fica só no aparelho.</p><div class="act"><button class="btn pri" data-a="avLiga">Ativar avisos</button></div>';
- else st=`<b>Avisos ligados</b><p class="mute">${E(resumoAv())}.</p><div class="act"><button class="btn" data-a="avTeste">Mandar um teste</button><button class="btn del" data-a="avDesliga">Desligar todos</button></div>`;
+ else st=`<b>Avisos ligados</b><p class="mute">${E(resumoAv())}.</p><div class="act"><button class="btn del" data-a="avDesliga">Desligar todos</button></div>`;
  return topo('Avisos')+`<div class="msg" role="status">${st}</div><div class="days">
 ${cx('antes','Antes da aula','Avisa a matéria, a hora e a sala.',nu('antes','min','Minutos antes'))}
 ${cx('depois','Depois da aula: faltou?','Tocar no aviso abre o dia certo para marcar a falta.','<div class="two">'+nu('depois','min','Minutos depois')+se('depois','cada','Quando',[['0','Só na última aula'],['1','Depois de cada aula']],a.depois.cada?'1':'0')+'</div>')}
@@ -323,9 +325,9 @@ ${cx('semana','Resumo semanal de faltas','Faltas usadas em cada matéria, durant
 ${cx('prova','Provas','Para as avaliações com data em Datas. Deixe o segundo aviso em branco para receber só um.','<div class="two">'+nu('prova','d1','Dias antes')+nu('prova','d2','Segundo aviso','Nenhum')+'</div>'+ho('prova'))}
 ${cx('trab','Trabalhos','Para os trabalhos com prazo que você ainda não entregou.','<div class="two">'+nu('trab','d1','Dias antes')+ho('trab')+'</div>')}
 ${cx('feriado','Véspera de feriado','Na véspera de cada dia sem aula, de segunda a sábado.',ho('feriado'))}
-${cx('matr','Período de matrícula','No primeiro dia de cada período que você cadastrar.',ho('matr')+a.matr.datas.map(x=>`<div class="row"><div class="g"><b>${E(x.n)}</b><p class="sm mute">${br(x.i)} a ${br(x.f)}/${x.f.slice(0,4)}</p></div><button class="btn" data-a="matr" data-id="${E(x.id)}">Editar</button></div>`).join('')+'<div class="act" style="margin:0"><button class="btn" data-a="matr">Adicionar período</button></div>')}</div>`};
+${cx('matr','Período de matrícula','No primeiro dia de cada período que você cadastrar.',ho('matr')+a.matr.datas.map(x=>`<div class="row"><div class="g"><b>${E(x.n)}</b><p class="sm mute">${br(x.i)} a ${br(x.f)}/${x.f.slice(0,4)}</p></div><button class="btn" data-a="matr" data-id="${E(x.id)}">Editar</button></div>`).join('')+'<div class="act" style="margin:0"><button class="btn" data-a="matr">Adicionar período</button></div>')}</div><div class="act"><button class="btn" data-a="padrao">Voltar ao padrão</button></div>`};
 function navega(){const[v,d]=rota();if(v==='faltas'&&okD(S(d))){const id=Object.keys(sems).find(k=>sems[k].ini<=d&&d<=sems[k].fim);if(id&&id!==curId()){cfg.atual=id;salva()}mes=d.slice(0,7);render();const x=$('d-'+d);if(x){x.scrollIntoView({block:'center'});return}}else render();scrollTo(0,0)}
-function ligaApp(){if(!('serviceWorker'in navigator))return;navigator.serviceWorker.register('/sw.js').catch(()=>{});
+function ligaApp(){if(!('serviceWorker'in navigator))return;const tinha=navigator.serviceWorker.controller;navigator.serviceWorker.register('/sw.js').catch(()=>{});let foi=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!foi&&!ras&&!$('dlg').open){foi=true;location.reload()}});
  navigator.serviceWorker.addEventListener('message',e=>{const h=S(e.data?.hash);if(!/^#[\w:-]{0,60}$/.test(h))return;if(location.hash===h)navega();else location.hash=h});
  // ao abrir: reenvia se algo mudou ou se faz mais de um dia, para a lista nunca acabar
  const ve=()=>{if(!document.hidden&&env.on&&(env.pend||Date.now()-(env.em||0)>864e5))enviaAv()};ve();addEventListener('online',ve);document.addEventListener('visibilitychange',()=>{ve();if(!document.hidden)render2()})}
@@ -344,7 +346,13 @@ function render(){const s=cur(),v=view();
  $('nav').innerHTML=s?Object.keys(V).map(k=>`<a href="#${k}" ${k===(v==='avisos'?'ajustes':v)?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${V[k][1]}"/></svg>${V[k][0]}</a>`).join(''):'';$('nav').hidden=!s;
  if(!s){$('app').innerHTML=`<h1>Monte seu semestre</h1><p class="mute" style="margin:8px 0 20px">Grade, faltas, datas, notas e trabalhos num lugar só. Leva um minuto para começar.</p><div class="form">${lugar()}<div class="act"><button class="btn pri" data-a="novosem">Criar primeiro semestre</button><button class="btn" data-a="imp">Já tenho um backup</button></div></div>`;return}
  $('app').innerHTML=T[v](s);document.querySelectorAll('[data-meio]').forEach(c=>c.indeterminate=true)}
-const mud=(...ids)=>{salva(...(ids.length?ids:[curId()]));render()};
+// rascunho: ras guarda tudo como estava antes da primeira mudança; nada é gravado nem enviado até Salvar
+let ras=null,rasV='';const foto=()=>JSON.stringify({cfg,sems});
+const barra=v=>{$('sv').hidden=!v;document.body.classList.toggle('ras',v)};
+const rascunha=()=>{if(!ras&&cur()){ras=foto();rasV=location.hash}},confere=()=>{if(ras===foto())ras=null;barra(!!ras)};
+const grava=()=>{ras=null;barra(false);salva()},descarta=()=>{if(ras){const j=JSON.parse(ras);cfg=nCfg(j.cfg);sems=j.sems}ras=null;barra(false);if(env.pend)agendaEnvio()};
+const editavel=t=>{const c=t.dataset?.c;return ['cfg','porMat','sep','av','mt','ini','fim'].includes(c)||view()==='ajustes'&&['fac','facn','uf','cid'].includes(c)};
+const mud=()=>{if(!ras)salva();render();barra(!!ras)};
 
 /* ---------- janelas ---------- */
 let onOk=null,onDel=null;
@@ -355,7 +363,7 @@ function campo(f){const id='f-'+f.k,v=E(f.v);if(f.t==='sel')return `<label class
 function janela(t,html,ok,btn='Salvar',del,delT='Apagar'){onOk=ok;onDel=del;$('dlg').innerHTML=`<form class="f" id="ff"><h2>${E(t)}</h2>${html}<p id="err" role="alert" style="color:var(--bad)"></p><div class="act" style="margin:0">${ok?`<button class="btn pri">${btn}</button>`:''}<button type="button" class="btn" data-a="fecha">${ok?'Cancelar':'Fechar'}</button>${del?`<button type="button" class="btn del" data-a="apaga">${delT}</button>`:''}</div></form>`;if(!$('dlg').open)$('dlg').showModal()}
 const form=(t,fs,ok,del,btn,delT)=>janela(t,fs.map(campo).join(''),()=>ok(Object.fromEntries(fs.map(f=>[f.k,f.t==='area'?$('f-'+f.k).value.trim():tx($('f-'+f.k).value,f.n||80)]))),btn||'Salvar',del,delT);
 const fecha=()=>{$('dlg').close();render()};
-let avT=0;const avisa=t=>{$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(avT);avT=setTimeout(()=>$('aviso').hidden=true,7000)};
+let avT=0;const avisa=(t,ok)=>{$('aviso').style.background=ok?'var(--ac)':'';$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(avT);avT=setTimeout(()=>$('aviso').hidden=true,ok?2500:7000)};
 const err=t=>{$('err').textContent=t;return false};
 $('dlg').addEventListener('close',()=>render());
 document.addEventListener('submit',e=>{e.preventDefault();if(onOk&&onOk()!==false)$('dlg').close()});
@@ -408,13 +416,17 @@ const AC={
  trab(b){const s=cur(),a=s.trabs.find(x=>x.id===b.dataset.id),n=a||{m:'',n:'',d:''};form(a?'Editar trabalho':'Novo trabalho',[{k:'n',l:'O que entregar',v:n.n},{k:'m',l:'Matéria',t:'sel',v:n.m,o:optM(s,'Geral')},{k:'d',l:'Prazo (opcional)',t:'date',v:n.d}],v=>{if(!v.n)return err('Escreva o que precisa ser entregue.');const ed=foraD(s,v.d,n.d);if(ed)return err(ed);a?Object.assign(a,v):s.trabs.push({id:rid(),ok:false,...v});mud()},a&&(()=>{s.trabs=s.trabs.filter(x=>x!==a);mud();fecha()}))},
  fer(b){const s=cur(),a=s.fer.find(x=>x.id===b.dataset.id),n=a||{d:'',n:''};form(a?'Editar dia sem aula':'Novo dia sem aula',[{k:'n',l:'Motivo',v:n.n},{k:'d',l:'Data',t:'date',v:n.d}],v=>{if(!okD(v.d))return err('Escolha uma data que exista.');if(v.d!==n.d&&(v.d.slice(0,4)<s.ini.slice(0,4)||v.d.slice(0,4)>s.fim.slice(0,4)))return err('Essa data não é do ano deste semestre.');if(s.fer.some(x=>x!==a&&x.d===v.d))return err('Já existe um dia sem aula nessa data.');v.n=v.n||'Sem aula';a?Object.assign(a,v):s.fer.push({id:rid(),src:'Manual',on:true,...v});mud()},a&&(()=>{s.fer=s.fer.filter(x=>x!==a);mud();fecha()}))},
  ...ACAV,
- limpaM(){const m=mat(cur(),matSel);Object.assign(m,{lim:'',limT:'p',aviso:'',dur:'',media:'',max:''});mud()},
+ grava(){grava();render();avisa('Configurações salvas.',1)},descarta(){descarta();render()},
+ padrao(){const av=view()==='avisos';confirma('Voltar ao padrão?',av?'Todos os avisos voltam aos horários de fábrica. Seus períodos de matrícula continuam.':'Voltam ao padrão: limite de faltas, duração da aula, linhas da grade, média e nota máxima. A configuração por matéria é desligada. Seu nome, faculdade, matérias, faltas e notas continuam.',()=>{
+  if(av)cfg.av=nAv({matr:{datas:cfg.av.matr.datas}});else{if(Object.values(sems).some(s=>s.avs.some(a=>a.nota>CFG0.max)))return err('Você tem nota maior que 10. Mude essa nota antes de voltar ao padrão.');for(const k of ['lim','aviso','dur','sep','media','max','porMat'])cfg[k]=CFG0[k]}
+  grava();render();avisa('Tudo voltou ao padrão.',1)})},
+ limpaM(){rascunha();const m=mat(cur(),matSel);Object.assign(m,{lim:'',limT:'p',aviso:'',dur:'',media:'',max:''});mud();confere()},
  exp(){janela('Backup',campo({k:'bk',l:'Copie e guarde este texto',t:'area',v:JSON.stringify({cfg,sems})})+'<button type="button" class="btn" data-a="copia">Copiar</button>',null)},
  copia(b){navigator.clipboard.writeText($('f-bk').value).then(()=>b.textContent='Copiado').catch(()=>{$('f-bk').select();err('Selecione o texto e copie.')})},
  imp(){form('Restaurar backup',[{k:'bk',l:'Cole o texto do backup. Ele substitui o que está aqui.',t:'area',v:''}],v=>{let j;if(v.bk.length>2e6)return err('Esse texto é grande demais para ser um backup.');try{j=O(JSON.parse(v.bk))}catch(e){}if(!j||Object.keys(O(j.sems)).length>40||!Object.keys(O(j.sems)).length||!Object.keys(j.sems).every(k=>/^sem-[\w-]{1,40}$/.test(k)))return err('Esse texto não é um backup do StudyHub.');const v0=Object.keys(sems);carrega(j);sem0=mes='';mud('config',...new Set([...v0,...Object.keys(sems)]))},null,'Restaurar')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)AC[b.dataset.a](b)});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.par)$(t.dataset.par).value=t.value;if('hex'in t.dataset&&hx(t.value))t.previousElementSibling.value=t.value});
+document.addEventListener('input',e=>{const t=e.target;if(cur()&&editavel(t))barra(true);if(t.dataset.par)$(t.dataset.par).value=t.value;if('hex'in t.dataset&&hx(t.value))t.previousElementSibling.value=t.value});
 const CG={
  dia(t,s){aulas(s).filter(a=>a.d===t.dataset.d).forEach(a=>{if(t.checked)s.faltas[a.k]=a.m;else delete s.faltas[a.k]})},
  falta(t,s){if(t.checked)s.faltas[t.dataset.k]=t.dataset.m;else delete s.faltas[t.dataset.k]},
@@ -438,11 +450,15 @@ const CC={
  porMat(t){cfg.porMat=t.checked},sep(t){if([30,60,120,180,240].includes(+t.value))cfg.sep=+t.value},
  fac(t){const f=FAC.find(x=>x.n===t.value);cfg.fac=t.value==='*'?'Outra':t.value;if(f){cfg.cid=f.c;cfg.uf=CID[f.c][0]}},facn(t){cfg.fac=tx(t.value,80)||'Outra'},
  uf(t){cfg.uf=t.value;if(CID[cfg.cid]?.[0]!==t.value)cfg.cid=''},cid(t){cfg.cid=t.value;if(CID[t.value])cfg.uf=CID[t.value][0]}};
-document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;if(!c)return;if(c==='matSel'){matSel=t.value;render();$('m-sel').focus({preventScroll:true});return}let er;
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!ras)barra(false)},300));
+document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;if(!c)return;if(c==='matSel'){matSel=t.value;render();$('m-sel').focus({preventScroll:true});return}let er;if(editavel(t))rascunha();
  if(CC[c]){er=CC[c](t);if(typeof er==='string')render();else if(cur())mud('config');else render()}else if(CG[c]){er=CG[c](t,cur());mud();}
- if(typeof er==='string')avisa(er);else $('aviso').hidden=true;
+ confere();if(typeof er==='string')avisa(er);else $('aviso').hidden=true;
  if(t.id&&$(t.id)&&e.isTrusted&&document.activeElement===document.body)$(t.id).focus({preventScroll:true})});
-addEventListener('hashchange',()=>{if($('dlg').open)$('dlg').close();navega()});
+addEventListener('hashchange',()=>{if($('dlg').open)$('dlg').close();
+ if(ras&&location.hash!==rasV){janela('Salvar as mudanças?','<p>Você mudou configurações e ainda não salvou.</p>',()=>{grava();setTimeout(navega,0)},'Salvar',()=>{descarta();$('dlg').close();navega()},'Descartar');$('dlg').querySelector('[data-a=fecha]').remove();return}
+ navega()});
+$('dlg').addEventListener('cancel',e=>{if(ras&&location.hash!==rasV)e.preventDefault()});
 abre();
 }
 </script>

@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir sem internet e mostra os avisos que chegam.
-const V='studyhub-1',ARQ=['/','/manifest.webmanifest','/icone-180.png','/icone-192.png',...[400,500,600,700].map(w=>`/fontes/ss-${w}.woff2`),...[600,700,800].map(w=>`/fontes/sc-${w}.woff2`)];
+const V='studyhub-2',ARQ=['/','/manifest.webmanifest','/icone-180.png','/icone-192.png',...[400,500,600,700].map(w=>`/fontes/ss-${w}.woff2`),...[600,700,800].map(w=>`/fontes/sc-${w}.woff2`)];
 addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ)).then(()=>skipWaiting()))});
 addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 addEventListener('fetch',e=>{

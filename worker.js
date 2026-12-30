@@ -75,10 +75,6 @@ export default {
       if (!subOk(b.sub) || !Array.isArray(b.lista) || b.lista.length > MAX_ITENS || !b.lista.every(itemOk)) return json({ erro: 'pedido inválido' }, 400);
       return json({ guardados: await o.guarda(b.sub, b.lista, u.origin) });
     }
-    if (u.pathname === '/api/teste') {
-      const s = await o.manda({ titulo: 'StudyHub', corpo: 'Os avisos estão funcionando.', tag: 'teste', hash: '#avisos' });
-      return json({ ok: s >= 200 && s < 300, status: s });
-    }
     if (u.pathname === '/api/desligar') { await o.desliga(); return json({ ok: true }) }
     return json({ erro: 'não existe' }, 404);
   }

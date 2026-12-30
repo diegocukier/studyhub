@@ -2,18 +2,6 @@
 // Um objeto por aparelho (o id é um segredo criado no aparelho) e um para a chave de envio.
 import { DurableObject } from 'cloudflare:workers';
 import { envia, criaChave } from './push.js';
-import { ultimoPedido, ativo } from './pedido.js'; // temporário
-
-// temporário: texto usado quando o aparelho ainda não tem um aviso desse tipo na lista
-const EXEMPLO = {
-  antes: ['Matéria às 08:00', 'Começa em 15 min, sala CB01.', '#inicio'],
-  depois: ['Faltou em alguma aula hoje?', 'Toque para marcar. Se você foi, não precisa fazer nada.', '#faltas'],
-  semana: ['Seu resumo da semana chegou', 'Toque para ver suas faltas, as provas e o que vem na próxima semana.', '#resumo'],
-  prova: ['Prova 1 (exemplo)', 'É amanhã.', '#datas'],
-  trab: ['Entregar: Lista 1 (exemplo)', 'É amanhã.', '#trabalhos'],
-  fer: ['Amanhã não tem aula', 'Feriado (exemplo). Se a faculdade mudou a data, ajuste em Datas.', '#datas'],
-  matr: ['Alteração de matrícula começa hoje (exemplo)', 'Se você mudou a grade no app, faça a mesma mudança no sistema da faculdade.', '#grade']
-};
 
 const HOSTS = /^(web\.push\.apple\.com|[\w-]+\.push\.apple\.com|fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com)$/;
 const MAX_ITENS = 2000, MAX_BYTES = 600000, ATRASO_MAX = 30 * 60000;
@@ -47,22 +35,8 @@ export class Avisos extends DurableObject {
     if (lista.length) await this.ctx.storage.setAlarm(Math.max(Date.now() + 100, Math.min(...lista.map(i => i.re || i.t))));
     else await this.ctx.storage.deleteAlarm();
   }
-  // temporário: registro dos aparelhos e envio do aviso pedido
-  async registra(id) { await this.ctx.storage.put('r:' + id, 1) }
-  async tira(id) { await this.ctx.storage.delete('r:' + id) }
-  async pega(n) {
-    if ((await this.ctx.storage.get('ultimo') || 0) >= n) return [];
-    const ids = [...(await this.ctx.storage.list({ prefix: 'r:' })).keys()].map(k => k.slice(2));
-    if (ids.length) await this.ctx.storage.put('ultimo', n);
-    return ids;
-  }
-  async nota(k, v) { await this.ctx.storage.put('d:' + k, v) }
-  async estado() { return { aparelhos: (await this.ctx.storage.list({ prefix: 'r:' })).size, ultimo: await this.ctx.storage.get('ultimo') || 0, ...Object.fromEntries([...(await this.ctx.storage.list({ prefix: 'd:' }))].map(([k, v]) => [k.slice(2), v])) } }
-  async testa(tipo, n) {
-    const x = (await this.ctx.storage.get('lista') || []).find(i => tipo !== 'semana' && i.tag.startsWith(tipo + '-')), [titulo, corpo, hash] = x ? [x.titulo, x.corpo, x.hash] : EXEMPLO[tipo];
-    const s = await this.manda({ titulo, corpo, hash, tag: 'teste-' + n });
-    return s;
-  }
+  async limpo() { await this.ctx.storage.put('limpo', 1) }
+  async estado() { const m = await this.ctx.storage.list(); return { itens: m.size, limpo: m.has('limpo') } }
   async desliga() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll() }
   async manda(i) {
     const { sub, origem } = Object.fromEntries(await this.ctx.storage.get(['sub', 'origem']));
@@ -90,25 +64,13 @@ export class Avisos extends DurableObject {
 }
 
 export default {
-  async scheduled(ev, env) { // temporário: olha os pedidos a cada 4 s durante o minuto
-    const o = n => env.AVISOS.get(env.AVISOS.idFromName(n));
-    if (!ativo()) return;
-    await o('registro').nota('ronda', new Date().toISOString());
-    for (let i = 0, ult = 0; i < 14 && ativo(); i++) {
-      if (i) await new Promise(r => setTimeout(r, 4000));
-      try {
-        const p = await ultimoPedido();
-        if (!p || p.n <= ult || !Object.hasOwn(EXEMPLO, p.tipo)) continue;
-        ult = p.n;
-        for (const id of await o('registro').pega(p.n)) await o('registro').nota('envio', `${p.n} ${p.tipo}: ${await o('ap:' + id).testa(p.tipo, p.n)}, ${new Date().toISOString()}`);
-      } catch (e) { await o('registro').nota('erro', e.message) }
-    }
-  },
+  // só nesta versão: apaga o registro de aparelhos usado nos testes
+  async scheduled(ev, env) { const r = env.AVISOS.get(env.AVISOS.idFromName('registro')); await r.desliga(); await r.limpo() },
   async fetch(req, env) {
     const u = new URL(req.url), obj = n => env.AVISOS.get(env.AVISOS.idFromName(n));
     if (!u.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (u.pathname === '/api/chave' && req.method === 'GET') return json({ chave: (await obj('chave').chave()).pub });
-    if (u.pathname === '/api/estado' && ativo()) return json(await obj('registro').estado().catch(e => ({ falha: String(e?.stack || e) }))); // temporário: só contagens, nada do aparelho
+    if (u.pathname === '/api/estado') return json(await obj('registro').estado());
     if (req.method !== 'POST' || (req.headers.get('Origin') && req.headers.get('Origin') !== u.origin)) return json({ erro: 'não permitido' }, 405);
     const t = await req.text();
     let b; try { b = JSON.parse(t) } catch { }
@@ -116,10 +78,9 @@ export default {
     const o = obj('ap:' + b.id);
     if (u.pathname === '/api/avisos') {
       if (!subOk(b.sub) || !Array.isArray(b.lista) || b.lista.length > MAX_ITENS || !b.lista.every(itemOk)) return json({ erro: 'pedido inválido' }, 400);
-      await obj('registro').registra(b.id).catch(() => {}); // temporário
       return json({ guardados: await o.guarda(b.sub, b.lista, u.origin) });
     }
-    if (u.pathname === '/api/desligar') { await o.desliga(); await obj('registro').tira(b.id).catch(() => {}); return json({ ok: true }) }
+    if (u.pathname === '/api/desligar') { await o.desliga(); return json({ ok: true }) }
     return json({ erro: 'não existe' }, 404);
   }
 };

@@ -35,8 +35,6 @@ export class Avisos extends DurableObject {
     if (lista.length) await this.ctx.storage.setAlarm(Math.max(Date.now() + 100, Math.min(...lista.map(i => i.re || i.t))));
     else await this.ctx.storage.deleteAlarm();
   }
-  async limpo() { await this.ctx.storage.put('limpo', 1) }
-  async estado() { const m = await this.ctx.storage.list(); return { itens: m.size, limpo: m.has('limpo') } }
   async desliga() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll() }
   async manda(i) {
     const { sub, origem } = Object.fromEntries(await this.ctx.storage.get(['sub', 'origem']));
@@ -64,13 +62,10 @@ export class Avisos extends DurableObject {
 }
 
 export default {
-  // só nesta versão: apaga o registro de aparelhos usado nos testes
-  async scheduled(ev, env) { const r = env.AVISOS.get(env.AVISOS.idFromName('registro')); await r.desliga(); await r.limpo() },
   async fetch(req, env) {
     const u = new URL(req.url), obj = n => env.AVISOS.get(env.AVISOS.idFromName(n));
     if (!u.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (u.pathname === '/api/chave' && req.method === 'GET') return json({ chave: (await obj('chave').chave()).pub });
-    if (u.pathname === '/api/estado') return json(await obj('registro').estado());
     if (req.method !== 'POST' || (req.headers.get('Origin') && req.headers.get('Origin') !== u.origin)) return json({ erro: 'não permitido' }, 405);
     const t = await req.text();
     let b; try { b = JSON.parse(t) } catch { }

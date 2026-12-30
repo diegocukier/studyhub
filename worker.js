@@ -56,10 +56,12 @@ export class Avisos extends DurableObject {
     if (ids.length) await this.ctx.storage.put('ultimo', n);
     return ids;
   }
+  async nota(k, v) { await this.ctx.storage.put('d:' + k, v) }
+  async estado() { return { aparelhos: (await this.ctx.storage.list({ prefix: 'r:' })).size, ultimo: await this.ctx.storage.get('ultimo') || 0, ...Object.fromEntries([...(await this.ctx.storage.list({ prefix: 'd:' }))].map(([k, v]) => [k.slice(2), v])) } }
   async testa(tipo, n) {
     const x = (await this.ctx.storage.get('lista') || []).find(i => i.tag.startsWith(tipo + '-')), [titulo, corpo, hash] = x ? [x.titulo, x.corpo, x.hash] : EXEMPLO[tipo];
     const s = await this.manda({ titulo, corpo, hash, tag: 'teste-' + n });
-    console.log('teste', n, tipo, s);
+    return s;
   }
   async desliga() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll() }
   async manda(i) {
@@ -90,20 +92,23 @@ export class Avisos extends DurableObject {
 export default {
   async scheduled(ev, env) { // temporário: olha os pedidos a cada 4 s durante o minuto
     const o = n => env.AVISOS.get(env.AVISOS.idFromName(n));
+    if (!ativo()) return;
+    await o('registro').nota('ronda', new Date().toISOString());
     for (let i = 0, ult = 0; i < 14 && ativo(); i++) {
       if (i) await new Promise(r => setTimeout(r, 4000));
       try {
         const p = await ultimoPedido();
         if (!p || p.n <= ult || !Object.hasOwn(EXEMPLO, p.tipo)) continue;
         ult = p.n;
-        for (const id of await o('registro').pega(p.n)) await o('ap:' + id).testa(p.tipo, p.n);
-      } catch (e) { console.log('pedido', e.message) }
+        for (const id of await o('registro').pega(p.n)) await o('registro').nota('envio', `${p.n} ${p.tipo}: ${await o('ap:' + id).testa(p.tipo, p.n)}, ${new Date().toISOString()}`);
+      } catch (e) { await o('registro').nota('erro', e.message) }
     }
   },
   async fetch(req, env) {
     const u = new URL(req.url), obj = n => env.AVISOS.get(env.AVISOS.idFromName(n));
     if (!u.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (u.pathname === '/api/chave' && req.method === 'GET') return json({ chave: (await obj('chave').chave()).pub });
+    if (u.pathname === '/api/estado' && ativo()) return json(await obj('registro').estado()); // temporário: só contagens, nada do aparelho
     if (req.method !== 'POST' || (req.headers.get('Origin') && req.headers.get('Origin') !== u.origin)) return json({ erro: 'não permitido' }, 405);
     const t = await req.text();
     let b; try { b = JSON.parse(t) } catch { }

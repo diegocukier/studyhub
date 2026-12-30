@@ -303,7 +303,7 @@ function geraAvisos(agora=Date.now(),dias=200){
  if(a.matr.on)a.matr.datas.forEach(x=>p(ms(x.i,mi(a.matr.h)),x.n+' começa hoje',`Vai até ${brw(x.f)}. Se você mudou a grade no app, faça a mesma mudança no sistema da faculdade.`,'matr-'+x.id,'#grade'));
  return o.sort((x,y)=>x.t-y.t).slice(0,1900)}
 
-const KA='studyhub-avisos';let env={},enviando=false,denovo=false,tEnv=0,erroAv='';
+const KA='studyhub-avisos',VE=2;let env={},enviando=false,denovo=false,tEnv=0,erroAv='';
 try{env=O(JSON.parse(localStorage.getItem(KA)))}catch(e){}
 const gEnv=()=>{try{localStorage.setItem(KA,JSON.stringify(env))}catch(e){}};
 const instalado=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
@@ -317,7 +317,7 @@ async function enviaAv(){
  if(!env.on||ras)return;if(enviando){denovo=true;return}enviando=true;clearTimeout(tEnv);
  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
   if(!sub||Notification.permission!=='granted'){env.on=false;gEnv();erroAv='';render2();return}
-  await api('avisos',{id:env.id,sub:sub.toJSON(),lista:geraAvisos()});env.pend=denovo;env.em=Date.now();gEnv();erroAv=''}
+  await api('avisos',{id:env.id,sub:sub.toJSON(),lista:geraAvisos()});env.pend=denovo;env.em=Date.now();env.v=VE;gEnv();erroAv=''}
  catch(e){erroAv='Mudanças ainda não enviadas. Abra o app com internet'}
  finally{enviando=false;if(denovo){denovo=false;tEnv=setTimeout(enviaAv,500)}render2()}}
 const render2=()=>{if(!$('dlg').open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))render()};
@@ -329,7 +329,7 @@ async function ligaAv(b){
   if(sub&&sub.options?.applicationServerKey&&String(new Uint8Array(sub.options.applicationServerKey))!==String(k)){await sub.unsubscribe();sub=null}
   sub??=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
   env.id??=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');
-  await api('avisos',{id:env.id,sub:sub.toJSON(),lista:geraAvisos()});env.on=true;env.pend=false;env.em=Date.now();erroAv='';gEnv()}
+  await api('avisos',{id:env.id,sub:sub.toJSON(),lista:geraAvisos()});env.on=true;env.pend=false;env.em=Date.now();env.v=VE;erroAv='';gEnv()}
  catch(e){render();return avisa('Não consegui ativar agora. Confira a internet e tente de novo.')}
  render()}
 const ACAV={
@@ -363,7 +363,7 @@ function navega(){const[v,d]=rota();if(v==='faltas'&&okD(S(d))){const id=Object.
 function ligaApp(){if(!('serviceWorker'in navigator))return;const tinha=navigator.serviceWorker.controller;navigator.serviceWorker.register('/sw.js').catch(()=>{});let foi=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!foi&&!ras&&!$('dlg').open){foi=true;try{sessionStorage.setItem('pula','1')}catch(e){}location.reload()}});
  navigator.serviceWorker.addEventListener('message',e=>{const h=S(e.data?.hash);if(!/^#[\w:-]{0,60}$/.test(h))return;if(location.hash===h)navega();else location.hash=h});
  // ao abrir: reenvia se algo mudou ou se faz mais de um dia, para a lista nunca acabar
- const ve=()=>{if(!document.hidden&&env.on&&(env.pend||Date.now()-(env.em||0)>864e5))enviaAv()};ve();addEventListener('online',ve);document.addEventListener('visibilitychange',()=>{ve();if(!document.hidden)render2()})}
+ const ve=()=>{if(!document.hidden&&env.on&&(env.pend||env.v!==VE||Date.now()-(env.em||0)>864e5))enviaAv()};ve();addEventListener('online',ve);document.addEventListener('visibilitychange',()=>{ve();if(!document.hidden)render2()})}
 function porMateria(s){const m=mat(s,matSel)||s.mats[0];if(m)matSel=m.id;
  const c=(k,l,v,ph,x='inputmode="decimal"')=>`<label class="fl">${l}<input id="m-${k}" data-c="mt" data-k="${k}" value="${E(typeof v==='number'?fN(v):v)}" placeholder="${E(ph)}" ${x}></label>`;
  return `<section><h2>Configuração por matéria</h2><div class="form"><label class="ck"><input type="checkbox" id="c-porMat" data-c="porMat" ${cfg.porMat?'checked':''}>Permitir configuração por matéria</label>${!cfg.porMat?'<p class="sm mute">Desligado, todas as matérias usam os valores gerais daqui de cima.</p>':!m?'<p class="empty">Adicione matérias na Grade primeiro.</p>':`<div class="msg form" style="margin:0"><label class="fl">Matéria do ${E(s.nome)}<select id="m-sel" data-c="matSel">${s.mats.map(x=>`<option value="${E(x.id)}" ${x===m?'selected':''}>${E(x.cod+(x.nome?' '+x.nome:''))}</option>`).join('')}</select></label>

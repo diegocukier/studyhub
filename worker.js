@@ -8,7 +8,7 @@ import { ultimoPedido, ativo } from './pedido.js'; // temporário
 const EXEMPLO = {
   antes: ['Matéria às 08:00', 'Começa em 15 min, sala CB01.', '#inicio'],
   depois: ['Faltou em alguma aula hoje?', 'Toque para marcar. Se você foi, não precisa fazer nada.', '#faltas'],
-  semana: ['Resumo da semana', 'Aqui aparecem as faltas usadas de cada matéria.', '#faltas'],
+  semana: ['Seu resumo da semana chegou', 'Toque para ver suas faltas, as provas e o que vem na próxima semana.', '#resumo'],
   prova: ['Prova 1 (exemplo)', 'É amanhã.', '#datas'],
   trab: ['Entregar: Lista 1 (exemplo)', 'É amanhã.', '#trabalhos'],
   fer: ['Amanhã não tem aula', 'Feriado (exemplo). Se a faculdade mudou a data, ajuste em Datas.', '#datas'],

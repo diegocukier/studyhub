@@ -54,7 +54,7 @@ nav a[aria-current]{color:var(--ac)}
 .cell.f{background:var(--pn)!important;color:var(--mute)!important;border:2px solid var(--c);gap:2px}.gh{display:block;width:25px;flex:none;fill:none;stroke:var(--c);stroke-width:2}.gh .o{fill:var(--c);stroke:none}
 .ic{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}.bd{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;background:#16181d;display:grid;place-items:center}.bd.e{right:auto;left:3px}.bd .ic{width:11px;height:11px}.cell.pv{outline:2px solid #fff;outline-offset:-2px}.cell.mk{padding-bottom:16px}
 .cell.cu.f{font-size:11px;line-height:1;gap:1px}.cell.cu.f .gh{width:10px;stroke-width:2.4}.cell.cu.mk{padding-bottom:0;justify-content:flex-start;padding-top:3px}.cell.cu .bd{width:13px;height:13px;bottom:2px}.cell.cu .bd .ic{width:8px;height:8px}
-.sem{margin-top:14px;background:var(--pn);border-radius:14px;padding:4px 14px}.sem .row{color:inherit;text-decoration:none}.sem .row:last-child{border:0}.sem .mc{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}.sem .ic{width:14px;height:14px;stroke:currentColor}.sem>p{padding:8px 0}
+.sem{margin-top:14px;background:var(--pn);border-radius:14px;padding:4px 14px}.sem .row{color:inherit;text-decoration:none}.sem .row:last-child{border:0}.sem .mc{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}.sem .ic{width:14px;height:14px;stroke:currentColor}.sem>p{padding:8px 0}.qs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:112px}.qs i{width:24px;height:24px;border-radius:6px;background:var(--c);display:grid;place-items:center}.qs i.f{background:none;border:2px solid var(--c)}.qs .gh{width:12px;stroke-width:2.6}.gm{border:2px solid var(--c)}.gm .gh{width:13px;stroke-width:2.6}.rs b{font:700 24px/1.15 "Sofia Sans Condensed","Arial Narrow",sans-serif}.px{font-size:30px;margin-top:36px;padding-top:24px;border-top:1px solid var(--ln)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:22px}
 .tile{display:block;background:var(--pn);border-radius:14px;padding:16px;color:inherit;text-decoration:none}
 .tile:hover{background:var(--ln)}.tile p{margin-top:4px;color:var(--mute)}
@@ -214,7 +214,7 @@ function proximas(s){const h=hoje(),r=[{d:s.ini,n:'Início das aulas'},{d:s.fim,
 
 /* ---------- telas ---------- */
 const V={inicio:['Início','M4 11l8-7 8 7v9H4z'],grade:['Grade','M4 5h16v15H4zM4 10h16M10 5v15'],faltas:['Faltas','M4 12l5 5L20 6'],datas:['Datas','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],notas:['Notas','M5 20V10M12 20V4M19 20v-7'],trabalhos:['Trabalhos','M6 3h9l4 4v14H6zM9 12h7M9 16h7'],ajustes:['Ajustes','M4 7h9M17 7h3M15 5v4M4 16h3M11 16h9M9 14v4']};
-const rota=()=>location.hash.slice(1).split(':'),view=()=>rota()[0]==='avisos'||V[rota()[0]]?rota()[0]:'inicio';
+const rota=()=>location.hash.slice(1).split(':'),view=()=>['avisos','resumo'].includes(rota()[0])||V[rota()[0]]?rota()[0]:'inicio';
 const topo=(t,troca)=>`<header><h1>${E(t)}</h1>${troca?`<button class="btn" data-a="semestres">${E(cur().nome)} ▾</button>`:`<span class="mute">${E(cur().nome)}</span>`}</header>`;
 const opt=(m,k)=>cfg.porMat&&m&&m[k]!==''&&m[k]!=null?m[k]:cfg[k]; // valor da matéria ou o geral
 function luz(h){const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(r*299+g*587+b*114)/1000}
@@ -260,6 +260,7 @@ inicio(s){const R=resumo(s),tf=R.reduce((t,r)=>t+r.f,0),pior=R.filter(r=>r.f).so
  return topo(cfg.nome?'Oi, '+cfg.nome:'Grade atual',1)+gradeHTML(s)+semanaHTML(s)+`<div class="tiles">
 <a class="tile" href="#grade"><h3>Alterar grade</h3><p>${pl(s.mats.length,'matéria','matérias')}, ${pl(s.mats.reduce((t,m)=>t+m.cred,0),'crédito','créditos')}</p></a>
 <a class="tile" href="#faltas"><h3>Verificar faltas</h3><p>${tf?pl(tf,'falta','faltas')+'. Mais usada: '+E(pior.m.cod)+', '+pior.f+' de '+pior.max:'Nenhuma falta'}</p><div class="bars">${R.map(r=>`<i><b style="width:${Math.min(100,r.uso*100)}%;background:${r.m.cor}"></b></i>`).join('')}</div></a>
+<a class="tile" href="#resumo"><h3>Resumo da semana</h3><p>Faltas, provas, feriados e o que vem na próxima</p></a>
 <a class="tile" href="#datas"><h3>Datas do semestre</h3><p>${px?brw(px.d)+': '+E(px.n):'Nada pela frente neste semestre'}</p></a>
 <a class="tile" href="#notas"><h3>Notas</h3><p>${s.avs.length?nt+' de '+pl(s.avs.length,'avaliação','avaliações')+' com nota':'Nenhuma avaliação ainda'}</p></a>
 <a class="tile" href="#trabalhos"><h3>Trabalhos</h3><p>${pend?pl(pend,'pendente','pendentes'):'Nada pendente'}</p></a>
@@ -299,8 +300,8 @@ function geraAvisos(agora=Date.now(),dias=200){
    if(a.antes.on)g.forEach(x=>p(ms(d,x.i-a.antes.min),x.m.cod+' às '+x.h,a.antes.min?`Começa em ${a.antes.min} min${x.sala?', sala '+x.sala:''}.`:`Começa agora${x.sala?', sala '+x.sala:''}.`,'antes-'+d+x.h,'#inicio'));
    if(a.depois.on){const q=a.depois.cada?g.map(x=>[x.f,[x.m.cod]]):[[Math.max(...g.map(x=>x.f)),[...new Set(g.map(x=>x.m.cod))]]];
     q.forEach(([f,c])=>p(ms(d,f+a.depois.min),c.length>1?'Faltou em alguma aula hoje?':`Faltou em ${c[0]}?`,(c.length>1?`Hoje teve ${lista(c)}. `:'')+'Toque para marcar. Se você foi, não precisa fazer nada.','depois-'+d+'-'+f,'#faltas:'+d))}}
-  if(a.semana.on&&s.mats.length){const R=resumo(s).filter(r=>r.tot).sort((x,y)=>y.uso-x.uso),pe=R.filter(r=>cls(r)),tx0=(pe.length?`Atenção com ${lista(pe.map(r=>r.m.cod))}. `:'')+R.map(r=>`${r.m.cod}: ${r.f} de ${r.max}`).join(', ')+' faltas usadas.';
-   let d=add(s.ini,1);while(dt(d).getDay()!==a.semana.dia)d=add(d,1);for(;d<=add(s.fim,6)&&R.length;d=add(d,7))p(ms(d,mi(a.semana.h)),'Resumo da semana',tx0,'semana-'+d,'#faltas')}
+  if(a.semana.on&&s.mats.length){
+   let d=add(s.ini,1);while(dt(d).getDay()!==a.semana.dia)d=add(d,1);for(;d<=add(s.fim,6);d=add(d,7))p(ms(d,mi(a.semana.h)),'Seu resumo da semana chegou','Toque para ver suas faltas, as provas e o que vem na próxima semana.','semana-'+d,'#resumo:'+d)}
   const antec=(x,cs,n,hash,h,tag)=>[...new Set(cs)].forEach(q=>q!==''&&p(ms(add(x.d,-q),mi(h)),n,q===0?'É hoje.':q===1?`É amanhã, ${brw(x.d)}.`:`Faltam ${q} dias. É ${brw(x.d)}.`,tag+x.id+'-'+q,hash));
   if(a.prova.on)s.avs.forEach(x=>x.d&&x.nota===''&&antec(x,[a.prova.d1,a.prova.d2],x.n+' de '+(mat(s,x.m)?.cod||''),'#datas',a.prova.h,'prova-'));
   if(a.trab.on)s.trabs.forEach(x=>x.d&&!x.ok&&antec(x,[a.trab.d1],'Entregar: '+x.n,'#trabalhos',a.trab.h,'trab-'));
@@ -308,7 +309,7 @@ function geraAvisos(agora=Date.now(),dias=200){
  if(a.matr.on)a.matr.datas.forEach(x=>p(ms(x.i,mi(a.matr.h)),x.n+' começa hoje',`Vai até ${brw(x.f)}. Se você mudou a grade no app, faça a mesma mudança no sistema da faculdade.`,'matr-'+x.id,'#grade'));
  return o.sort((x,y)=>x.t-y.t).slice(0,1900)}
 
-const KA='studyhub-avisos',VE=2;let env={},enviando=false,denovo=false,tEnv=0,erroAv='';
+const KA='studyhub-avisos',VE=3;let env={},enviando=false,denovo=false,tEnv=0,erroAv='';
 try{env=O(JSON.parse(localStorage.getItem(KA)))}catch(e){}
 const gEnv=()=>{try{localStorage.setItem(KA,JSON.stringify(env))}catch(e){}};
 const instalado=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
@@ -359,12 +360,31 @@ T.avisos=s=>{const a=cfg.av,ok=env.on;
  return topo('Avisos')+`<div class="msg" role="status">${st}</div><div class="days">
 ${cx('antes','Antes da aula','Avisa a matéria, a hora e a sala.',nu('antes','min','Minutos antes'))}
 ${cx('depois','Depois da aula: faltou?','Tocar no aviso abre o dia certo para marcar a falta.','<div class="two">'+nu('depois','min','Minutos depois')+se('depois','cada','Quando',[['0','Só na última aula'],['1','Depois de cada aula']],a.depois.cada?'1':'0')+'</div>')}
-${cx('semana','Resumo semanal de faltas','Faltas usadas em cada matéria, durante o semestre.','<div class="two">'+se('semana','dia','Dia',['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].map((x,i)=>[i,x]),a.semana.dia)+ho('semana')+'</div>')}
+${cx('semana','Resumo semanal de faltas','Tocar no aviso abre o resumo no app: faltas, provas, feriados e a próxima semana.','<div class="two">'+se('semana','dia','Dia',['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].map((x,i)=>[i,x]),a.semana.dia)+ho('semana')+'</div>')}
 ${cx('prova','Provas','Para as avaliações com data em Datas. Deixe o segundo aviso em branco para receber só um.','<div class="two">'+nu('prova','d1','Dias antes')+nu('prova','d2','Segundo aviso','Nenhum')+'</div>'+ho('prova'))}
 ${cx('trab','Trabalhos','Para os trabalhos com prazo que você ainda não entregou.','<div class="two">'+nu('trab','d1','Dias antes')+ho('trab')+'</div>')}
 ${cx('feriado','Véspera de feriado','Na véspera de cada dia sem aula, de segunda a sábado.',ho('feriado'))}
 ${cx('matr','Período de matrícula','No primeiro dia de cada período que você cadastrar.',ho('matr')+a.matr.datas.map(x=>`<div class="row"><div class="g"><b>${E(x.n)}</b><p class="sm mute">${br(x.i)} a ${br(x.f)}/${x.f.slice(0,4)}</p></div><button class="btn" data-a="matr" data-id="${E(x.id)}">Editar</button></div>`).join('')+'<div class="act" style="margin:0"><button class="btn" data-a="matr">Adicionar período</button></div>')}</div><div class="act"><button class="btn" data-a="padrao">Voltar ao padrão</button></div>`};
-function navega(){const[v,d]=rota();if(v==='faltas'&&okD(S(d))){const id=Object.keys(sems).find(k=>sems[k].ini<=d&&d<=sems[k].fim);if(id&&id!==curId()){cfg.atual=id;salva()}mes=d.slice(0,7);render();const x=$('d-'+d);if(x){x.scrollIntoView({block:'center'});return}}else render();scrollTo(0,0)}
+// resumo semanal: os 7 dias que terminam na data do aviso, e os 7 seguintes
+const ultResumo=s=>{let d=hoje();while(dt(d).getDay()!==cfg.av.semana.dia)d=add(d,-1);return d<s.ini?add(d,7*Math.ceil((dt(s.ini)-dt(d))/6048e5+.01)):d};
+T.resumo=s=>{const q=S(rota()[1]),b=okD(q)?q:ultResumo(s),a=add(b,-6),pa=add(b,1),pb=add(b,7),A=aulas(s),R=resumo(s,A),en=(d,x,y)=>d&&d>=x&&d<=y,L=A.filter(x=>en(x.d,a,b)),N=A.filter(x=>en(x.d,pa,pb)),nf=L.filter(x=>x.f).length;
+ const fer=(x,y)=>s.fer.filter(f=>f.on&&en(f.d,x,y)).sort((p,q)=>p.d<q.d?-1:1),av=(x,y)=>s.avs.filter(f=>en(f.d,x,y)),tr=(x,y)=>s.trabs.filter(f=>en(f.d,x,y));
+ const mc=(m,i)=>`<span class="mc" style="background:${m?.cor||'#888888'};color:${luz(m?.cor||'#888888')>110?'#101216':'#fff'}">${i}</span>`,li=(ic,t,d)=>`<div class="row">${ic}<div class="g"><b>${t}</b><p class="sm mute">${d}</p></div></div>`,FE=`<span class="mc" style="background:var(--ln);color:var(--ink)">${ico('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4')}</span>`;
+ const de=m=>m?' de '+E(m.cod):'',bl=(t,h,v)=>`<section><h2>${t}</h2><div class="sem" style="margin-top:8px">${h||`<p class="sm mute">${v}</p>`}</div></section>`;
+ const mats=R.map(r=>{const x=L.filter(y=>y.m===r.m.id),n=x.filter(y=>y.f).length,c=cls(r);if(!x.length)return '';
+  return `<div class="row" style="--c:${luz(r.m.cor)>110?r.m.cor:`color-mix(in srgb,${r.m.cor} 55%,#fff)`}"><div class="g"><b>${E(r.m.cod)}</b>${c?` <span class="sm" style="color:var(--${r.sobra<=0?'bad':'warn'})">${c}</span>`:''}<p class="sm mute">${n?`Faltou em ${n} de ${pl(x.length,'aula','aulas')}`:`Nenhuma falta em ${pl(x.length,'aula','aulas')}`}. ${r.sobra>0?`Restam ${r.sobra}`:'Não pode mais faltar'}</p></div><div class="qs" aria-hidden="true">${x.map(y=>`<i class="${y.f?'f':''}">${y.f?GH:''}</i>`).join('')}</div></div>`}).join('');
+ const feito=[...av(a,b).map(x=>[x.d,li(mc(mat(s,x.m),IP),E(x.n)+de(mat(s,x.m)),`${brw(x.d)}, ${x.nota===''?'nota ainda não lançada':'nota '+fN(x.nota)}`)]),...tr(a,b).map(x=>[x.d,li(mc(mat(s,x.m),IE),E(x.n)+de(mat(s,x.m)),`${brw(x.d)}, ${x.ok?'entregue':'<span style="color:var(--bad)">não marcado como entregue</span>'}`)])].sort((x,y)=>x[0]<y[0]?-1:1).map(x=>x[1]).join('');
+ const vem=[...av(pa,pb).map(x=>[x.d,li(mc(mat(s,x.m),IP),E(x.n)+de(mat(s,x.m)),brw(x.d))]),...tr(pa,pb).filter(x=>!x.ok).map(x=>[x.d,li(mc(mat(s,x.m),IE),'Entregar '+E(x.n)+de(mat(s,x.m)),brw(x.d))]),...fer(pa,pb).map(x=>[x.d,li(FE,E(x.n),`${brw(x.d)}, sem aula`)])].sort((x,y)=>x[0]<y[0]?-1:1).map(x=>x[1]).join('');
+ const risco=R.filter(r=>cls(r)).sort((x,y)=>x.sobra-y.sobra).map(r=>{const n=N.filter(x=>x.m===r.m.id).length;return li(`<span class="mc gm" style="--c:var(--${r.sobra<=0?'bad':'warn'})">${GH}</span>`,E(r.m.cod)+': '+cls(r).toLowerCase(),`${r.sobra>0?`Pode faltar mais ${pl(r.sobra,'aula','aulas')}`:'Não pode mais faltar'}. ${n?`Tem ${pl(n,'aula','aulas')} na semana`:'Sem aula na semana'}`)}).join('');
+ return topo('Resumo')+`<div class="wk"><button class="btn" data-a="resSem" data-d="${add(b,-7)}" aria-label="Semana anterior">‹</button><p>${br(a)} a ${br(b)}</p><button class="btn" data-a="resSem" data-d="${pb}" aria-label="Próxima semana">›</button></div>
+<div class="msg rs"><b>${!L.length?'Sem aulas nesta semana':nf?`${pl(nf,'falta','faltas')} em ${pl(L.length,'aula','aulas')}`:`Nenhuma falta em ${pl(L.length,'aula','aulas')}`}</b></div>
+${bl('Faltas por matéria',mats,'Nenhuma matéria teve aula.')}
+${bl('Provas e entregas',feito,'Nenhuma nesta semana.')}
+${bl('Feriados',fer(a,b).map(x=>li(FE,E(x.n),brw(x.d))).join(''),'Nenhum nesta semana.')}
+<h2 class="px">Próxima semana</h2><p class="mute">${br(pa)} a ${br(pb)}, ${N.length?pl(N.length,'aula','aulas'):'sem aulas'}</p>
+${bl('O que vem',vem,'Nenhuma prova, entrega ou feriado.')}
+${bl('Cuidado com as faltas',risco,'Nenhuma matéria perto do limite.')}`};
+function navega(){const[v,d]=rota();if(v==='resumo'&&okD(S(d))){const id=Object.keys(sems).find(k=>sems[k].ini<=d&&d<=add(sems[k].fim,6));if(id&&id!==curId()){cfg.atual=id;salva()}}if(v==='faltas'&&okD(S(d))){const id=Object.keys(sems).find(k=>sems[k].ini<=d&&d<=sems[k].fim);if(id&&id!==curId()){cfg.atual=id;salva()}mes=d.slice(0,7);render();const x=$('d-'+d);if(x){x.scrollIntoView({block:'center'});return}}else render();scrollTo(0,0)}
 function ligaApp(){if(!('serviceWorker'in navigator))return;const tinha=navigator.serviceWorker.controller;navigator.serviceWorker.register('/sw.js').catch(()=>{});let foi=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!foi&&!ras&&!$('dlg').open){foi=true;try{sessionStorage.setItem('pula','1')}catch(e){}location.reload()}});
  navigator.serviceWorker.addEventListener('message',e=>{const h=S(e.data?.hash);if(!/^#[\w:-]{0,60}$/.test(h))return;if(location.hash===h)navega();else location.hash=h});
  // ao abrir: reenvia se algo mudou ou se faz mais de um dia, para a lista nunca acabar
@@ -384,7 +404,7 @@ ${c('sala','Sala geral',m.sala,'','')}<label class="ck"><input type="checkbox" i
 const opc=(l,v,vz)=>`<option value="">${vz}</option>`+l.map(x=>`<option ${x===v?'selected':''}>${E(x)}</option>`).join('');
 function lugar(){const outra=cfg.fac&&!FAC.some(f=>f.n===cfg.fac);return `<label class="fl">Faculdade<select data-c="fac"><option value="">Escolha</option>${FAC.map(f=>`<option ${f.n===cfg.fac?'selected':''}>${f.n}</option>`).join('')}<option value="*" ${outra?'selected':''}>Outra</option></select></label>${outra?`<label class="fl">Nome da faculdade<input id="facn" data-c="facn" value="${E(cfg.fac==='Outra'?'':cfg.fac)}"></label>`:''}<div class="two"><label class="fl">Estado<select data-c="uf">${opc(Object.keys(UF).sort(),cfg.uf,'Escolha')}</select></label><label class="fl">Cidade<select data-c="cid">${opc(Object.keys(CID).filter(c=>!cfg.uf||CID[c][0]===cfg.uf),cfg.cid,'Outra cidade')}</select></label></div>`}
 function render(){const s=cur(),v=view();
- $('nav').innerHTML=s?Object.keys(V).map(k=>`<a href="#${k}" ${k===(v==='avisos'?'ajustes':v)?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${V[k][1]}"/></svg>${V[k][0]}</a>`).join(''):'';$('nav').hidden=!s;
+ $('nav').innerHTML=s?Object.keys(V).map(k=>`<a href="#${k}" ${k===({avisos:'ajustes',resumo:'inicio'}[v]||v)?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${V[k][1]}"/></svg>${V[k][0]}</a>`).join(''):'';$('nav').hidden=!s;
  if(!s){$('app').innerHTML=`<h1>Monte seu semestre</h1><p class="mute" style="margin:8px 0 20px">Grade, faltas, datas, notas e trabalhos num lugar só. Leva um minuto para começar.</p><div class="form">${lugar()}<div class="act"><button class="btn pri" data-a="novosem">Criar primeiro semestre</button><button class="btn" data-a="imp">Já tenho um backup</button></div></div>`;return}
  $('app').innerHTML=T[v](s);document.querySelectorAll('[data-meio]').forEach(c=>c.indeterminate=true)}
 // rascunho: ras guarda tudo como estava antes da primeira mudança; nada é gravado nem enviado até Salvar
@@ -442,6 +462,7 @@ const AC={
  semestres(){const c=curId();janela('Semestres',Object.keys(sems).sort((a,b)=>sems[a].ini<sems[b].ini?1:-1).map(k=>`<div class="row"><button type="button" class="btn g ${k===c?'pri':''}" style="text-align:left" data-a="troca" data-id="${E(k)}">${E(sems[k].nome)}<br><small>${br(sems[k].ini)}/${sems[k].ini.slice(0,4)} a ${br(sems[k].fim)}/${sems[k].fim.slice(0,4)}</small></button><button type="button" class="btn" data-a="edsem" data-id="${E(k)}">Editar</button></div>`).join('')+'<button type="button" class="btn" data-a="novosem">Novo semestre</button>',null)},
  troca(b){cfg.atual=b.dataset.id;sem0=mes='';salva('config');fecha()},
  edsem(b){const id=b.dataset.id,s=sems[id];form('Editar semestre',[{k:'nome',l:'Nome',v:s.nome,n:40}],v=>{s.nome=v.nome||s.nome;mud(id)},()=>confirma('Apagar '+s.nome+'?','Matérias, faltas, notas e trabalhos dele serão apagados. Não dá para desfazer.',()=>{delete sems[id];if(cfg.atual===id)cfg.atual='';sem0=mes='';mud(id,'config')}))},
+ resSem(b){location.replace('#resumo:'+b.dataset.d)},
  sem(b){sem0=add(sem0,+b.dataset.n);render()},
  mes(b){mes=b.dataset.m;render()},
  aula(b){const s=cur(),{w,z,d}=b.dataset,m=mat(s,s.grade[w+'-'+z]),r=resumo(s).find(x=>x.m===m),k=d+'|'+z,sala=salaDe(m,w),fe=s.fer.find(f=>f.on&&f.d===d),fo=d<s.ini||d>s.fim||fe,pa=s.avs.filter(a=>a.m===m.id&&a.d>=hoje()).sort((a,c)=>a.d<c.d?-1:1)[0];
@@ -496,7 +517,7 @@ const CC={
  porMat(t){cfg.porMat=t.checked},sep(t){if([30,60,120,180,240].includes(+t.value))cfg.sep=+t.value},
  fac(t){const f=FAC.find(x=>x.n===t.value);cfg.fac=t.value==='*'?'Outra':t.value;if(f){cfg.cid=f.c;cfg.uf=CID[f.c][0]}},facn(t){cfg.fac=tx(t.value,80)||'Outra'},
  uf(t){cfg.uf=t.value;if(CID[cfg.cid]?.[0]!==t.value)cfg.cid=''},cid(t){cfg.cid=t.value;if(CID[t.value])cfg.uf=CID[t.value][0]}};
-document.addEventListener('focusout',()=>setTimeout(()=>{if(!ras)barra(false)},300));
+document.addEventListener('focusout',()=>setTimeout(()=>{const t=document.activeElement;if(!ras&&!(editavel(t)&&'defaultValue'in t&&t.value!==t.defaultValue))barra(false)},300));
 document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;if(!c)return;if(c==='matSel'){matSel=t.value;render();$('m-sel').focus({preventScroll:true});return}let er;if(editavel(t))rascunha();
  if(CC[c]){er=CC[c](t);if(typeof er==='string')render();else if(cur())mud('config');else render()}else if(CG[c]){er=CG[c](t,cur());mud();}
  confere();if(typeof er==='string')avisa(er);else $('aviso').hidden=true;

@@ -133,7 +133,7 @@ function parse(s,y,src){const r=[];(s||'').split('|').filter(Boolean).forEach(x=
 
 /* ---------- estado ---------- */
 const CFG0={nome:'',curso:'',fac:'',uf:'',cid:'',lim:25,porMat:false,aviso:75,dur:120,sep:120,slots:['08:00','10:00','14:00','16:00','19:00','21:00'].map((h,i)=>({id:'s'+i,h})),media:5,max:10,atual:''};
-// avisos: cada um liga e desliga sozinho; valores de fábrica combinados com o Diego
+// avisos: cada um liga e desliga sozinho; estes são os valores de fábrica
 const AV0={antes:{on:true,min:15},depois:{on:true,min:10,cada:false},semana:{on:true,dia:0,h:'18:45'},prova:{on:true,d1:7,d2:1,h:'18:00'},trab:{on:true,d1:1,h:'18:00'},feriado:{on:true,h:'18:30'},matr:{on:true,h:'12:00',datas:[]}};
 const LA={min:[0,720,1],dias:[0,60,1]};
 function nAv(a){a=O(a);const r={};for(const k in AV0){const b=AV0[k],x=O(a[k]);r[k]={};for(const c in b){const v=x[c];

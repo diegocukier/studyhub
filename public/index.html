@@ -55,7 +55,7 @@ nav a[aria-current]{color:var(--ac)}
 .cell{border:0;border-radius:8px;min-height:62px;padding:4px 2px;background:var(--pn);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 15px/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif;overflow-wrap:anywhere;text-align:center;width:100%}
 .tt{margin-top:12px}.col{position:relative}.col>*{position:absolute}.col .cell{min-height:0;overflow:hidden;padding:2px 0}.col .t{right:6px;padding:0;line-height:1;text-align:right;transform:translateY(calc(-50% - 1.5px))}.cell.off{opacity:.35}.cell small{font-size:13px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell.f{background:var(--pn)!important;color:var(--mute)!important;border:2px solid var(--c);gap:2px}.gh{display:block;width:25px;flex:none;fill:none;stroke:var(--c);stroke-width:2}.gh .o{fill:var(--c);stroke:none}
-.ic{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}.bd{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;background:#16181d;display:grid;place-items:center}.bd.e{right:auto;left:3px}.bd .ic{width:11px;height:11px}.cell.pv{outline:2px solid #fff;outline-offset:-2px}.cell.mk{padding-bottom:16px}
+.ic{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}.bd{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;background:#16181d;display:grid;place-items:center}.bd.e{right:auto;left:3px}.bd .ic{width:11px;height:11px}.cell.pv{outline:2px solid #fff;outline-offset:-2px}.cell.mk{padding-bottom:16px}.cell.f.mk:not(.bo) .gh{margin-right:14px}
 .ft{position:absolute;left:0;right:0;top:0;height:15px;overflow:hidden;background:#16181d;--k:#ffc53d}.ft.z{--k:#ff4a45}.ft .ls{position:absolute;left:50%;top:0;margin-left:-84px;width:168px;height:15px;fill:var(--k)}.ft.z .ls{animation:fita 1.4s linear infinite}@keyframes fita{to{transform:translateX(12px)}}.ft b{position:absolute;left:50%;top:0;width:28px;height:15px;margin-left:-14px;background:#16181d;color:var(--k);display:flex;justify-content:center;align-items:center;gap:3px;font:800 13px/15px "Sofia Sans Condensed","Arial Narrow",sans-serif}.ft.z b{color:#ff5f59}.gf{width:10px;height:12px;fill:currentColor}.gf .o{fill:#16181d}
 .cell.fx{padding-top:15px}.cell.fx.mk{justify-content:flex-start;padding-bottom:0}.cell.fx.f{padding-top:14px;gap:1px}.cell.fx.f .gh{width:19px}.cell.fx.mi{padding-top:7px}.cell.mi .ft{height:6px}.cell.fx.mi.f .gh{width:10px}
 .jg{padding:14px!important}.jg p{margin-top:4px}.jg .emo{font-size:28px;line-height:1.4}.jg summary{min-height:44px;display:flex;align-items:center;color:var(--ac);font-weight:600;cursor:pointer;list-style:none}.jg summary::-webkit-details-marker{display:none}.jg details p{margin:0}
@@ -66,7 +66,7 @@ nav a[aria-current]{color:var(--ac)}
 .tile:hover{background:var(--ln)}.tile p{margin-top:4px;color:var(--mute)}
 .bars{display:flex;gap:4px;margin-top:12px}.bars i{flex:1;height:8px;border-radius:4px;background:var(--ln);overflow:hidden}.bars i b{display:block;height:100%}
 section{margin-top:26px}section>h2{margin-bottom:10px}
-.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}.row>.g{flex:1}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}.row>.g{flex:1;min-width:0}
 .row:last-child{border-bottom:0}
 .sw{width:14px;height:36px;border-radius:5px;flex:none}
 .bar{height:10px;border-radius:5px;background:var(--ln);overflow:hidden;margin-top:6px}.bar b{display:block;height:100%}
@@ -81,7 +81,7 @@ section{margin-top:26px}section>h2{margin-bottom:10px}
 .day label span{flex:1}
 .day label.fl{display:grid;gap:4px;min-height:0;align-content:end}
 form.f,.form{display:grid;gap:12px}.fl{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-weight:600;font-size:15px}.fl small{font-weight:400;color:var(--mute);font-size:14px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.hex{display:flex;gap:8px}
+.tq{display:grid;place-items:center;width:44px;height:44px;margin:-4px -10px;flex:none}@media(max-width:350px){.form .two{grid-template-columns:minmax(0,1fr)!important}}.two select{padding-right:2px;letter-spacing:-.2px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.hex{display:flex;gap:8px}
 .ck{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 dialog{border:0;border-radius:18px;background:var(--pn);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:20px}
@@ -145,7 +145,7 @@ const okD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&s>='2000'&&s<'2100'&&iso(dt(s))===s,br
 const hoje=()=>iso(new Date()),hx=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?c:d,num=(v,d)=>v===''||v==null||!isFinite(+String(v).replace(',','.'))?d:+String(v).replace(',','.');
 // filtros do que a pessoa digita: LM = [mínimo, máximo, só inteiro]
 const LM={pres:[0,100],limN:[0,200,1],pertoA:[1,200,1],pertoP:[0,100],dur:[10,480,1],max:[1,1000],cred:[0,40,1],p:[.01,100]};
-const le=(v,[a,b,i])=>{const t=String(v).trim(),n=+t.replace(',','.');return /^\d{1,6}([.,]\d{1,2})?$/.test(t)&&!(i&&n%1)&&n>=a&&n<=b?n:NaN};
+const le=(v,[a,b,i])=>{const t=String(v).trim(),n=Math.round(t.replace(',','.')*100)/100;return /^\d{1,6}([.,]\d{1,6})?$/.test(t)&&!(i&&n%1)&&n>=a&&n<=b?n:NaN};
 const faixa=([a,b,i])=>`um número ${i?'inteiro ':''}de ${fN(a)} a ${fN(b)}`;
 const den=(v,[a,b,i],d)=>{const n=num(v,NaN);return n>=a&&n<=b&&!(i&&n%1)?n:d}; // dado guardado fora da faixa volta ao padrão
 const tx=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
@@ -995,8 +995,8 @@ const mat=(s,id)=>s.mats.find(m=>m.id===id);
 /* ---------- salvar: só neste aparelho ---------- */
 const KEY='studyhub-v1';
 const note=t=>{$('note').innerHTML=t?`<div class="msg">${E(t)}</div>`:''};
-const lerLocal=()=>{try{const j=JSON.parse(localStorage.getItem(KEY));return j&&Object.keys(O(j.sems)).length?j:null}catch(e){return null}};
-const gravaLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify({cfg,sems}));return true}catch(e){return false}};
+const lerLocal=()=>{try{const j=JSON.parse(localStorage.getItem(KEY));return j&&typeof j==='object'?j:null}catch(e){return null}};
+const gravaLocal=()=>{try{localStorage.setItem(KEY,ras||JSON.stringify({cfg,sems}));return true}catch(e){return false}};
 function carrega(j){const c=O(j.cfg);cfg=nCfg('av'in c?c:{...c,av:cfg.av});sems={};for(const k in O(j.sems))sems[k]=migra(nSem(j.sems[k]))}
 function salva(){if(!gravaLocal())note('O aparelho não deixou salvar. Copie um backup em Ajustes antes de sair.');agendaEnvio()}
 function abre(){const j=lerLocal();if(j)carrega(j);modo='local';navigator.storage?.persist?.().catch(()=>{});navega();ligaApp()}
@@ -1008,7 +1008,7 @@ function aulas(s){ // toda aula do semestre, pulando feriados ligados
   (W[w]??=doDia(s,w)).forEach(a=>r.push({d,z:a,m:a.m.id,k:d+'|'+a.h,f:s.faltas[d+'|'+a.h]===a.m.id}))}
  return r}
 const presDe=m=>cfg.porMat&&m.lim!==''&&m.limT!=='n'?m.lim:cfg.pres; // presença mínima, em %
-const pertoDe=m=>cfg.porMat&&m.perto!==''?[m.perto,m.pertoT]:[cfg.perto,cfg.pertoT];
+const pertoDe=m=>{const[v,t]=cfg.porMat&&m.perto!==''?[m.perto,m.pertoT]:[cfg.perto,cfg.pertoT];return[t==='p'&&v<presDe(m)?pePad('p',presDe(m)):v,t]};
 function resumo(s,A=aulas(s)){return s.mats.map(m=>{const x=A.filter(a=>a.m===m.id),tot=x.length,f=x.filter(a=>a.f).length,
  max=cfg.porMat&&m.lim!==''&&m.limT==='n'?m.lim:Math.floor(tot*(100-presDe(m))/100+1e-9);return{m,tot,f,max,sobra:max-f,uso:max?f/max:f?1:0,freq:tot?(tot-f)/tot*100:100}})}
 const cls=r=>r.sobra<0?'Passou do limite':r.sobra===0&&r.f?'No limite':r.f&&(([v,t])=>t==='p'?r.freq<=v+1e-9:r.sobra<=v)(pertoDe(r.m))?'Perto do limite':'';
@@ -1020,7 +1020,7 @@ function proximas(s){const h=hoje(),r=[{d:s.ini,n:'Início das aulas'},{d:s.fim,
 /* ---------- telas ---------- */
 const V={inicio:['Início','M4 11l8-7 8 7v9H4z'],grade:['Grade','M4 5h16v15H4zM4 10h16M10 5v15'],faltas:['Faltas','M4 12l5 5L20 6'],datas:['Datas','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],notas:['Notas','M5 20V10M12 20V4M19 20v-7'],trabalhos:['Trabalhos','M6 3h9l4 4v14H6zM9 12h7M9 16h7'],ajustes:['Ajustes','M4 7h9M17 7h3M15 5v4M4 16h3M11 16h9M9 14v4']};
 const rota=()=>location.hash.slice(1).split(':'),view=()=>['avisos','resumo'].includes(rota()[0])||V[rota()[0]]?rota()[0]:'inicio';
-const topo=(t,troca)=>`<header><h1>${E(t)}</h1>${troca?`<button class="btn" data-a="semestres">${E(cur().nome)} ▾</button>`:`<span class="mute">${E(cur().nome)}</span>`}</header>`;
+const topo=(t,troca,s=cur())=>`<header><h1>${E(t)}</h1>${troca?`<button class="btn" data-a="semestres">${E(cur().nome)} ▾</button>`:`<span class="mute">${E(s.nome)}</span>`}</header>`;
 const opt=(m,k)=>cfg.porMat&&m&&m[k]!==''&&m[k]!=null?m[k]:cfg[k]; // valor da matéria ou o geral
 function luz(h){const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(r*299+g*587+b*114)/1000}
 const mi=h=>{const[a,b]=h.split(':').map(Number);return a*60+b};
@@ -1033,7 +1033,7 @@ function gradeHTML(s,ed){
  const F={};[1,2,3,4,5,6,0].forEach(w=>F[w]=faixas(s,w));
  const D=[1,2,3,4,5,6,0].filter(w=>ed||F[w].length),tds=Object.values(F).flat(),h=hoje(),sep=cfg.sep;
  if(!D.length)return '<p class="msg">Sua grade está vazia. <a href="#grade">Adicionar aulas</a></p>';
- const de=ed?0:Math.min(...tds.map(a=>a.i)),ate=Math.max(ed?1440:0,...tds.map(a=>a.f)),px=Math.max(ed?26:33,...tds.length?[Math.min(60,20*60/Math.min(...tds.map(a=>a.f-a.i)))]:[])/60,Y=t=>(t-de)*px;
+ const de=ed?0:Math.min(...tds.map(a=>a.i)),ate=Math.max(ed?1440:0,...tds.map(a=>a.f)),px=Math.max(ed?26:33,...tds.length?[Math.min(60,(ed?20:44)*60/Math.min(...tds.map(a=>a.f-a.i)))]:[])/60,Y=t=>(t-de)*px;
  const L=[de];for(let t=(Math.floor(de/sep)+1)*sep;t<ate;t+=sep)L.push(t);const B=L.map((a,i)=>[a,L[i+1]??ate]);
  let seg='';if(!ed){const b=sem0||(h<s.ini?s.ini:h>s.fim?s.fim:h);seg=add(b,-((dt(b).getDay()+6)%7));sem0=seg}
  const off=new Map;s.fer.forEach(f=>f.on&&off.set(f.d,f.n));
@@ -1042,7 +1042,7 @@ function gradeHTML(s,ed){
  const pos=(a,b,l=0,n=1)=>`top:${Y(a).toFixed(1)}px;height:${Math.max(16,(b-a)*px-3).toFixed(1)}px;left:${(l/n*100).toFixed(2)}%;width:calc(${(100/n).toFixed(2)}% - ${n>1&&l<n-1?2:0}px)`;
  D.forEach(w=>{const d=ed?'':dia(w);o+=`<div class="h c${d===h&&!ed?' now':''}">${DN[w]}${ed?'':`<b>${d.slice(8)}</b>`}</div>`});
  // rótulos: começo e fim sempre; os do meio só se couberem
- const R=[de,...L.slice(1).filter(t=>Y(t)-Y(de)>=17&&Y(ate)-Y(t)>=17),ate].filter((t,i,a)=>!i||i===a.length-1||Y(t)-Y(a[i-1])>=17);
+ const R=[de];L.slice(1).forEach(t=>{if(Y(t)-Y(R.at(-1))>=17&&Y(ate)-Y(t)>=17)R.push(t)});R.push(ate);
  o+=`</div><div class="grid tt" ${cols};height:${(Y(ate)+18).toFixed(1)}px"><div class="col">${R.map(t=>`<div class="t c" style="top:${Y(t).toFixed(1)}px">${ed&&t===1440?'24:00':hm(t)}</div>`).join('')}</div>`;
  const conf=[],risco=new Map(ed?[]:resumo(s).filter(cls).map(r=>[r.m.id,r.sobra]));
  D.forEach(w=>{const A=F[w],d=ed?'':dia(w),ja={};
@@ -1050,8 +1050,8 @@ function gradeHTML(s,ed){
   o+='<div class="col">'+B.map(([a,b])=>{const st=`<div class="cell" style="${pos(a,b)}"></div>`;if(!ed||a>=1440)return st;
    let i=a;A.forEach(q=>{if(q.i<=i&&q.f>i)i=q.f});if(i>=b)return st;const z=hm(i),f=Math.min(b,...A.filter(q=>q.i>=i).map(q=>q.i));
    return f>i?st+`<button class="cell" style="${pos(i,f)}" data-a="cel" data-w="${w}" data-z="${z}" aria-label="Vazio, ${DN[w]} ${z}"><span class="mute">+</span></button>`:st}).join('')
-  +A.map(a=>{const m=a.m,z=a.h,fo=!ed&&(d<s.ini||d>s.fim||off.has(d)),fa=!ed&&!fo&&s.faltas[d+'|'+z]===m.id,sub=fo&&off.has(d)?'feriado':a.sala?E(a.sala):'',vez=!ed&&!fo&&!fa&&!ja[m.id]&&(ja[m.id]=1),pv=vez&&s.avs.some(x=>x.m===m.id&&x.d===d),en=vez&&s.trabs.some(x=>!x.ok&&x.m===m.id&&x.d===d),cu=(a.f-a.i)*px<56,cl=luz(m.cor)>110,q=!fo&&risco.has(m.id)?risco.get(m.id):null,mini=cu||a.n>1,bo=q!==null&&q<0;
-   return `<button class="cell on${fo?' off':''}${fa?' f':''}${pv?' pv':''}${pv||en?' mk':''}${cu?' cu':''}${q===null?'':(bo?' bo':' fx')+(mini?' mi':'')}" style="${pos(a.i,a.f,a.l,a.n)};--c:${cl?m.cor:`color-mix(in srgb,${m.cor} 55%,#fff)`};background:${bo?`color-mix(in srgb,${m.cor} 30%,#3a3f49)`:m.cor};color:${bo?'#e4e7ec':cl?'#101216':'#fff'}" data-a="${ed?'cel':'aula'}" data-w="${w}" data-z="${z}" data-d="${d}" aria-label="${E(m.cod)}, ${DN[w]}, ${z} às ${hora(z,opt(m,'dur'))}${fa?', falta':''}${pv?', prova':''}${en?', entrega':''}${q===null?'':bo?', reprovou por falta':q?`, ainda pode faltar ${q}`:', não pode mais faltar'}">${q===null||bo?'':fita(q,mini)}${E(m.cod)}${fa&&!(bo&&mini)?GH:''}${bo?'<span class="ca" aria-hidden="true">BOMBOU</span>':''}${pv?`<span class="bd">${IP}</span>`:''}${en?`<span class="bd${pv?' e':''}">${IE}</span>`:''}${sub&&!fa&&!bo&&(a.f-a.i)*px>=40?`<small>${sub}</small>`:''}</button>`}).join('')+'</div>'});
+  +A.map(a=>{const m=a.m,z=a.h,fo=!ed&&(d<s.ini||d>s.fim||off.has(d)),fa=!ed&&!fo&&s.faltas[d+'|'+z]===m.id,sub=fo&&off.has(d)?'feriado':a.sala?E(a.sala):'',vez=!ed&&!fo&&(ja[m.id]??=(A.filter(q=>q.m===m).find(q=>s.faltas[d+'|'+q.h]!==m.id)||a).h)===z,pv=vez&&s.avs.some(x=>x.m===m.id&&x.d===d),en=vez&&s.trabs.some(x=>!x.ok&&x.m===m.id&&x.d===d),cu=(a.f-a.i)*px<56,cl=luz(m.cor)>110,q=!fo&&risco.has(m.id)?risco.get(m.id):null,mini=cu||a.n>1,bo=q!==null&&q<0;
+   return `<button class="cell on${fo?' off':''}${fa?' f':''}${pv?' pv':''}${pv||en?' mk':''}${cu?' cu':''}${q===null?'':(bo?' bo':' fx')+(mini?' mi':'')}" style="${pos(a.i,a.f,a.l,a.n)};${luz(m.cor)<45?'box-shadow:inset 0 0 0 1.5px #5b6270;':''}--c:${cl?m.cor:`color-mix(in srgb,${m.cor} 55%,#fff)`};background:${bo?`color-mix(in srgb,${m.cor} 30%,#3a3f49)`:m.cor};color:${bo?'#e4e7ec':cl?'#101216':'#fff'}" data-a="${ed?'cel':'aula'}" data-w="${w}" data-z="${z}" data-d="${d}" aria-label="${E(m.cod)}, ${DN[w]}, ${z} às ${hora(z,opt(m,'dur'))}${fa?', falta':''}${pv?', prova':''}${en?', entrega':''}${q===null?'':bo?', reprovou por falta':q?`, ainda pode faltar ${q}`:', não pode mais faltar'}">${q===null||bo?'':fita(q,mini)}${E(m.cod)}${fa&&!(bo&&mini)?GH:''}${bo?'<span class="ca" aria-hidden="true">BOMBOU</span>':''}${pv?`<span class="bd">${IP}</span>`:''}${en?`<span class="bd${pv?' e':''}">${IE}</span>`:''}${sub&&!fa&&!bo&&(a.f-a.i)*px>=40?`<small>${sub}</small>`:''}</button>`}).join('')+'</div>'});
  return o+'</div>'+(conf.length?`<p class="sm" style="color:var(--warn);margin-top:8px">Aulas no mesmo horário: ${E(conf.join('; '))}.</p>`:'')}
 // fita de quem está perto do limite: as listras se repetem a cada 12px e andam exatamente isso, sem salto
 const fita=(q,mini)=>`<span class="ft${q?'':' z'}" aria-hidden="true"><svg class="ls" viewBox="0 0 168 15">${LS}</svg>${mini?'':`<b>${GH.replace('class="gh"','class="gf"')}${q}</b>`}</span>`,LS=Array.from({length:16},(_,i)=>`<path d="M${i*12-5.5} 0h6l-7 15h-6z"/>`).join('');
@@ -1079,12 +1079,12 @@ faltas(s){const A=aulas(s),R=resumo(s,A),ms=[...new Set(A.map(a=>a.d.slice(0,7))
  return topo('Faltas')+`<div class="cols">${R.map(r=>linhaM(r.m,`<b>${E(r.m.cod)}</b> <span class="sm" style="color:var(--${r.sobra<=0?'bad':'warn'})">${cls(r)}</span><div class="bar"><b style="width:${Math.min(100,r.uso*100)}%;background:${r.m.cor}"></b></div><p class="sm mute">${fN(Math.floor(r.freq*10)/10)}% de presença, ${r.f} de ${r.max} faltas</p>`,`<div class="big">${Math.max(0,r.sobra)}<small>${r.sobra===1?'restante':'restantes'}</small></div>`)).join('')}</div>`
  +(ms.length?`<section><h2>Marcar faltas</h2><div class="chips">${ms.map(m=>`<button class="btn" data-a="mes" data-m="${m}" aria-pressed="${m===mes}">${MN[+m.slice(5)-1]}</button>`).join('')}</div><div class="days">${Object.keys(ds).map(d=>{const x=ds[d],n=x.filter(a=>a.f).length;return `<div class="day${d===h?' now':''}" id="d-${d}"><label class="all"><input type="checkbox" data-c="dia" data-d="${d}" ${n===x.length?'checked':''} ${n&&n<x.length?'data-meio':''}><span>${brw(d)}</span><small class="mute">dia inteiro</small></label>${x.map(a=>{const m=mat(s,a.m);return `<label><input type="checkbox" data-c="falta" data-k="${E(a.k)}" data-m="${E(a.m)}" ${a.f?'checked':''}><span class="sw" style="background:${m.cor};flex:none;width:8px;height:24px"></span><span>${E(m.cod)}</span><small class="mute">${a.z.h} às ${hora(a.z.h,opt(m,'dur'))}</small></label>`}).join('')}</div>`}).join('')}</div></section>`:'<p class="empty">Monte a grade para as aulas aparecerem aqui.</p>')},
 datas(s){const f=s.fer.slice().sort((a,b)=>a.d<b.d?-1:1),dentro=f.filter(x=>x.d>=s.ini&&x.d<=s.fim),fora=f.filter(x=>x.d<s.ini||x.d>s.fim),av=s.avs.slice().sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1);
- const li=x=>`<div class="row"><input type="checkbox" data-c="fer" data-id="${E(x.id)}" ${x.on?'checked':''} aria-label="Sem aula em ${br(x.d)}"><div class="g"><b>${brw(x.d)}</b><p class="sm mute">${E(x.n)} (${E(x.src)})</p></div><button class="btn" data-a="fer" data-id="${E(x.id)}">Editar</button></div>`;
+ const li=x=>`<div class="row"><label class="tq"><input type="checkbox" data-c="fer" data-id="${E(x.id)}" ${x.on?'checked':''} aria-label="Sem aula em ${br(x.d)}"></label><div class="g"><b>${brw(x.d)}</b><p class="sm mute">${E(x.n)} (${E(x.src)})</p></div><button class="btn" data-a="fer" data-id="${E(x.id)}">Editar</button></div>`;
  return topo('Datas')+`<div class="two"><label class="fl">Início das aulas<input type="date" id="ini" data-c="ini" value="${s.ini}"></label><label class="fl">Fim das aulas<input type="date" id="fim" data-c="fim" value="${s.fim}"></label></div>
 <section><h2>Avaliações</h2><div class="cols">${av.map(a=>{const m=mat(s,a.m);return linhaM(m||{cor:'#888888'},`<b>${E(a.n)}</b><p class="sm mute">${E(m?.cod||'')}, ${brw(a.d)}</p>`,`<button class="btn" data-a="av" data-id="${E(a.id)}">Editar</button>`)}).join('')||'<p class="empty">Nenhuma avaliação marcada.</p>'}</div><div class="act"><button class="btn pri" data-a="av">Adicionar avaliação</button></div></section>
 <section><h2>Feriados e dias sem aula</h2><div class="cols">${dentro.map(li).join('')||'<p class="empty">Nenhum dentro do semestre.</p>'}</div>${fora.length?`<details><summary class="ck">Fora do período de aulas (${fora.length})</summary><div class="cols">${fora.map(li).join('')}</div></details>`:''}<div class="act"><button class="btn" data-a="fer">Adicionar dia sem aula</button></div></section>`},
-notas(s){return topo('Notas')+(s.mats.map(m=>{const x=media(s,m),ab=x.m!=null&&x.m<opt(m,'media');return `<section><div class="row"><span class="sw" style="background:${m.cor}"></span><div class="g"><h3>${E(m.cod)}</h3><p class="sm mute">${x.falta!=null?(x.falta<=0?'Já garantiu a média':x.falta>opt(m,'max')?'Precisaria de '+fN(x.falta)+' nas que faltam, acima da nota máxima':'Precisa de '+fN(Math.ceil(x.falta*100-1e-6)/100)+' nas que faltam'):x.v.length?'Todas as notas lançadas':'Sem avaliações'}${opt(m,'media')!==cfg.media||opt(m,'max')!==cfg.max?'. Média para passar: '+fN(opt(m,'media'))+' de '+fN(opt(m,'max')):''}</p></div><div class="big" ${ab?'style="color:var(--bad)"':''}>${x.m==null?'':fN(x.m)+'<small>média</small>'}</div></div>${x.v.map(a=>`<div class="row"><div class="g"><b>${E(a.n)}</b><p class="sm mute">Peso ${fN(a.p)}, ${brw(a.d)}</p></div><input style="width:84px" inputmode="decimal" id="n-${E(a.id)}" data-c="nota" data-id="${E(a.id)}" value="${a.nota===''?'':fN(a.nota)}" placeholder="Nota" aria-label="Nota de ${E(a.n)}"><button class="btn" data-a="av" data-id="${E(a.id)}">Editar</button></div>`).join('')}<div class="act"><button class="btn" data-a="av" data-m="${E(m.id)}">Adicionar avaliação</button></div></section>`}).join('')||'<p class="empty">Adicione matérias na Grade primeiro.</p>')},
-trabalhos(s){const h=hoje(),t=s.trabs.slice().sort((a,b)=>a.ok-b.ok||((a.d||'9')<(b.d||'9')?-1:1));return topo('Trabalhos')+(t.map(a=>{const m=mat(s,a.m),at=!a.ok&&a.d&&a.d<h;return `<div class="row"><input type="checkbox" data-c="trab" data-id="${E(a.id)}" ${a.ok?'checked':''} aria-label="Entregue: ${E(a.n)}"><span class="sw" style="background:${m?.cor||'#888888'}"></span><div class="g" ${a.ok?'style="opacity:.55"':''}><b>${E(a.n)}</b><p class="sm ${at?'':'mute'}" ${at?'style="color:var(--bad)"':''}>${E(m?.cod||'Geral')}, ${a.ok?'entregue':at?'atrasado, era '+br(a.d):brw(a.d)}</p></div><button class="btn" data-a="trab" data-id="${E(a.id)}">Editar</button></div>`}).join('')||'<p class="empty">Nenhum trabalho ou lista por enquanto.</p>')+'<div class="act"><button class="btn pri" data-a="trab">Adicionar trabalho</button></div>'},
+notas(s){return topo('Notas')+(s.mats.map(m=>{const x=media(s,m),ab=x.m!=null&&x.m<opt(m,'media');return `<section><div class="row"><span class="sw" style="background:${m.cor}"></span><div class="g"><h3>${E(m.cod)}</h3><p class="sm mute">${x.falta!=null?(x.falta<=0?'Já garantiu a média':x.falta>opt(m,'max')?'Precisaria de '+fN(x.falta)+' nas que faltam, acima da nota máxima':'Precisa de '+fN(Math.ceil(x.falta*100-1e-6)/100)+' nas que faltam'):x.v.length?'Todas as notas lançadas':'Sem avaliações'}${opt(m,'media')!==cfg.media||opt(m,'max')!==cfg.max?'. Média para passar: '+fN(opt(m,'media'))+' de '+fN(opt(m,'max')):''}</p></div><div class="big" ${ab?'style="color:var(--bad)"':''}>${x.m==null?'':fN(ab?Math.floor(x.m*100+1e-6)/100:x.m)+'<small>média</small>'}</div></div>${x.v.map(a=>`<div class="row"><div class="g"><b>${E(a.n)}</b><p class="sm mute">Peso ${fN(a.p)}, ${brw(a.d)}</p></div><input style="width:84px" inputmode="decimal" id="n-${E(a.id)}" data-c="nota" data-id="${E(a.id)}" value="${a.nota===''?'':fN(a.nota)}" placeholder="Nota" aria-label="Nota de ${E(a.n)}"><button class="btn" data-a="av" data-id="${E(a.id)}">Editar</button></div>`).join('')}<div class="act"><button class="btn" data-a="av" data-m="${E(m.id)}">Adicionar avaliação</button></div></section>`}).join('')||'<p class="empty">Adicione matérias na Grade primeiro.</p>')},
+trabalhos(s){const h=hoje(),t=s.trabs.slice().sort((a,b)=>a.ok-b.ok||((a.d||'9')<(b.d||'9')?-1:1));return topo('Trabalhos')+(t.map(a=>{const m=mat(s,a.m),at=!a.ok&&a.d&&a.d<h;return `<div class="row"><label class="tq"><input type="checkbox" data-c="trab" data-id="${E(a.id)}" ${a.ok?'checked':''} aria-label="Entregue: ${E(a.n)}"></label><span class="sw" style="background:${m?.cor||'#888888'}"></span><div class="g" ${a.ok?'style="opacity:.55"':''}><b>${E(a.n)}</b><p class="sm ${at?'':'mute'}" ${at?'style="color:var(--bad)"':''}>${E(m?.cod||'Geral')}, ${a.ok?'entregue':at?'atrasado, era '+br(a.d):brw(a.d)}</p></div><button class="btn" data-a="trab" data-id="${E(a.id)}">Editar</button></div>`}).join('')||'<p class="empty">Nenhum trabalho ou lista por enquanto.</p>')+'<div class="act"><button class="btn pri" data-a="trab">Adicionar trabalho</button></div>'},
 ajustes(s){const c=(k,l,t='text',x='')=>`<label class="fl">${l}<input type="${t}" id="c-${k}" data-c="cfg" data-k="${k}" value="${E(cfg[k])}" ${x}></label>`,n='inputmode="decimal"';
  return topo('Ajustes')+`<section style="margin-top:0"><h2>Você</h2><div class="form"><div class="two">${c('nome','Nome')}${c('curso','Curso')}</div>${lugar()}</div></section>
 <section><h2>Avisos</h2><p class="mute">${E(resumoAv())}</p><div class="act"><a class="btn" style="color:inherit;text-decoration:none" href="#avisos">Configurar avisos</a></div></section>
@@ -1106,13 +1106,13 @@ function geraAvisos(agora=Date.now(),dias=200){
   if(a.antes.on||a.depois.on)for(let d=s.ini,i=0;d<=s.fim&&i<500;d=add(d,1),i++){if(off.has(d))continue;const g=W[dt(d).getDay()];if(!g.length)continue;
    if(a.antes.on)g.forEach(x=>p(ms(d,x.i-a.antes.min),x.m.cod+' às '+x.h,a.antes.min?`Começa em ${a.antes.min} min${x.sala?', sala '+x.sala:''}.`:`Começa agora${x.sala?', sala '+x.sala:''}.`,'antes-'+d+x.h,'#inicio'));
    if(a.depois.on){const q=a.depois.cada?g.map(x=>[x.f,[x.m.cod]]):[[Math.max(...g.map(x=>x.f)),[...new Set(g.map(x=>x.m.cod))]]];
-    q.forEach(([f,c])=>p(ms(d,f+a.depois.min),c.length>1?'Faltou em alguma aula hoje?':`Faltou em ${c[0]}?`,(c.length>1?`Hoje teve ${lista(c)}. `:'')+'Toque para marcar. Se você foi, não precisa fazer nada.','depois-'+d+'-'+f,'#faltas:'+d))}}
+    q.forEach(([f,c])=>p(ms(d,f+a.depois.min),c.length>1?`Faltou em alguma aula${f+a.depois.min<1440?' hoje':''}?`:`Faltou em ${c[0]}?`,(c.length>1?`${f+a.depois.min<1440?'Hoje teve':'Teve'} ${lista(c)}. `:'')+'Toque para marcar. Se você foi, não precisa fazer nada.','depois-'+d+'-'+f,'#faltas:'+d))}}
   if(a.semana.on&&s.mats.length){
    let d=add(s.ini,1);while(dt(d).getDay()!==a.semana.dia)d=add(d,1);for(;d<=add(s.fim,6);d=add(d,7))p(ms(d,mi(a.semana.h)),'Seu resumo da semana chegou','Toque para ver suas faltas, as provas e o que vem na próxima semana.','semana-'+d,'#resumo:'+d)}
   const antec=(x,cs,n,hash,h,tag)=>[...new Set(cs)].forEach(q=>q!==''&&p(ms(add(x.d,-q),mi(h)),n,q===0?'É hoje.':q===1?`É amanhã, ${brw(x.d)}.`:`Faltam ${q} dias. É ${brw(x.d)}.`,tag+x.id+'-'+q,hash));
   if(a.prova.on)s.avs.forEach(x=>x.d&&x.nota===''&&antec(x,[a.prova.d1,a.prova.d2],x.n+' de '+(mat(s,x.m)?.cod||''),'#datas',a.prova.h,'prova-'));
   if(a.trab.on)s.trabs.forEach(x=>x.d&&!x.ok&&antec(x,[a.trab.d1],'Entregar: '+x.n,'#trabalhos',a.trab.h,'trab-'));
-  if(a.feriado.on)[...off].forEach(([d,n])=>{const v=add(d,-1);if(d<s.ini||d>s.fim||!dt(d).getDay()||off.has(v))return;let f=d;while(off.has(add(f,1)))f=add(f,1);p(ms(v,mi(a.feriado.h)),'Amanhã não tem aula',n+(f>d?`. Sem aula até ${brw(f)}`:'')+'. Se a faculdade mudou a data, ajuste em Datas.','fer-'+d,'#datas')})}
+  if(a.feriado.on)[...off].forEach(([d,n])=>{const v=add(d,-1);if(d<s.ini||d>s.fim||!dt(d).getDay()||off.has(v)&&(dt(v).getDay()||off.has(add(v,-1))))return;let f=d;while(off.has(add(f,1)))f=add(f,1);p(ms(v,mi(a.feriado.h)),'Amanhã não tem aula',n+(f>d?`. Sem aula até ${brw(f)}`:'')+'. Se a faculdade mudou a data, ajuste em Datas.','fer-'+d,'#datas')})}
  if(a.matr.on)a.matr.datas.forEach(x=>p(ms(x.i,mi(a.matr.h)),x.n+' começa hoje',`Vai até ${brw(x.f)}. Se você mudou a grade no app, faça a mesma mudança no sistema da faculdade.`,'matr-'+x.id,'#grade'));
  return o.sort((x,y)=>x.t-y.t).slice(0,1900)}
 
@@ -1182,22 +1182,22 @@ function jogo(b,s){let g;try{g=O(JSON.parse(localStorage.getItem('studyhub-jogos
   let ks=on.filter(k=>sobra(k).length);if(!ks.length){u=u.filter(x=>!on.includes(x[0]));ks=on}
   i=um(sobra(um(ks)));u.push(i);v[b]=i;const d=Object.keys(v).sort().slice(-60);try{localStorage.setItem('studyhub-jogos',JSON.stringify({v:Object.fromEntries(d.map(k=>[k,v[k]])),u}))}catch(e){}}
  const [t,a,c]=JG[i[0]][1][i.slice(1)];return `<section><h2>Para descontrair</h2><div class="sem jg" style="margin-top:8px"><b>${JG[i[0]][0]}</b><p class="${i[0]==='F'?'emo':''}">${t}</p>${c?`<p class="mute">Dica: ${c}</p>`:''}${a?`<details><summary>Ver resposta</summary><p>${a}</p></details>`:''}</div></section>`}
-T.resumo=s=>{const q=S(rota()[1]),b=okD(q)?q:ultResumo(s),a=add(b,-6),pa=add(b,1),pb=add(b,7),A=aulas(s),R=resumo(s,A),en=(d,x,y)=>d&&d>=x&&d<=y,L=A.filter(x=>en(x.d,a,b)),N=A.filter(x=>en(x.d,pa,pb)),nf=L.filter(x=>x.f).length;
+T.resumo=s=>{const q=S(rota()[1]),b=okD(q)?q:ultResumo(s),a=add(b,-6),fut=a>hoje(),pa=add(b,1),pb=add(b,7),A=aulas(s),R=resumo(s,A),en=(d,x,y)=>d&&d>=x&&d<=y,L=A.filter(x=>en(x.d,a,b)),N=A.filter(x=>en(x.d,pa,pb)),nf=L.filter(x=>x.f).length;
  const fer=(x,y)=>s.fer.filter(f=>f.on&&en(f.d,x,y)).sort((p,q)=>p.d<q.d?-1:1),av=(x,y)=>s.avs.filter(f=>en(f.d,x,y)),tr=(x,y)=>s.trabs.filter(f=>en(f.d,x,y));
  const mc=(m,i)=>`<span class="mc" style="background:${m?.cor||'#888888'};color:${luz(m?.cor||'#888888')>110?'#101216':'#fff'}">${i}</span>`,li=(ic,t,d)=>`<div class="row">${ic}<div class="g"><b>${t}</b><p class="sm mute">${d}</p></div></div>`,FE=`<span class="mc" style="background:var(--ln);color:var(--ink)">${ico('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4')}</span>`;
  const de=m=>m?' de '+E(m.cod):'',bl=(t,h,v)=>`<section><h2>${t}</h2><div class="sem" style="margin-top:8px">${h||`<p class="sm mute">${v}</p>`}</div></section>`;
  const mats=R.map(r=>{const x=L.filter(y=>y.m===r.m.id),n=x.filter(y=>y.f).length,c=cls(r);if(!x.length)return '';
-  return `<div class="row" style="--c:${luz(r.m.cor)>110?r.m.cor:`color-mix(in srgb,${r.m.cor} 55%,#fff)`}"><div class="g"><b>${E(r.m.cod)}</b>${c?` <span class="sm" style="color:var(--${r.sobra<=0?'bad':'warn'})">${c}</span>`:''}<p class="sm mute">${n?`Faltou em ${n} de ${pl(x.length,'aula','aulas')}`:`Nenhuma falta em ${pl(x.length,'aula','aulas')}`}. ${r.sobra>0?`Restam ${r.sobra}`:'Não pode mais faltar'}</p></div><div class="qs" aria-hidden="true">${x.map(y=>`<i class="${y.f?'f':''}">${y.f?GH:''}</i>`).join('')}</div></div>`}).join('');
- const feito=[...av(a,b).map(x=>[x.d,li(mc(mat(s,x.m),IP),E(x.n)+de(mat(s,x.m)),`${brw(x.d)}, ${x.nota===''?'nota ainda não lançada':'nota '+fN(x.nota)}`)]),...tr(a,b).map(x=>[x.d,li(mc(mat(s,x.m),IE),E(x.n)+de(mat(s,x.m)),`${brw(x.d)}, ${x.ok?'entregue':'<span style="color:var(--bad)">não marcado como entregue</span>'}`)])].sort((x,y)=>x[0]<y[0]?-1:1).map(x=>x[1]).join('');
+  return `<div class="row" style="--c:${luz(r.m.cor)>110?r.m.cor:`color-mix(in srgb,${r.m.cor} 55%,#fff)`}"><div class="g"><b>${E(r.m.cod)}</b>${c?` <span class="sm" style="color:var(--${r.sobra<=0?'bad':'warn'})">${c}</span>`:''}<p class="sm mute">${fut?pl(x.length,'aula','aulas'):n?`Faltou em ${n} de ${pl(x.length,'aula','aulas')}`:`Nenhuma falta em ${pl(x.length,'aula','aulas')}`}. ${r.sobra>0?`Restam ${r.sobra}`:'Não pode mais faltar'}</p></div><div class="qs" aria-hidden="true">${x.map(y=>`<i class="${y.f?'f':''}">${y.f?GH:''}</i>`).join('')}</div></div>`}).join('');
+ const feito=[...av(a,b).map(x=>[x.d,li(mc(mat(s,x.m),IP),E(x.n)+de(mat(s,x.m)),`${brw(x.d)}${x.nota===''?x.d>hoje()?'':', nota ainda não lançada':', nota '+fN(x.nota)}`)]),...tr(a,b).map(x=>[x.d,li(mc(mat(s,x.m),IE),E(x.n)+de(mat(s,x.m)),`${brw(x.d)}, ${x.ok?'entregue':x.d>=hoje()?'ainda não entregue':'<span style="color:var(--bad)">não marcado como entregue</span>'}`)])].sort((x,y)=>x[0]<y[0]?-1:1).map(x=>x[1]).join('');
  const vem=[...av(pa,pb).map(x=>[x.d,li(mc(mat(s,x.m),IP),E(x.n)+de(mat(s,x.m)),brw(x.d))]),...tr(pa,pb).filter(x=>!x.ok).map(x=>[x.d,li(mc(mat(s,x.m),IE),'Entregar '+E(x.n)+de(mat(s,x.m)),brw(x.d))]),...fer(pa,pb).map(x=>[x.d,li(FE,E(x.n),`${brw(x.d)}, sem aula`)])].sort((x,y)=>x[0]<y[0]?-1:1).map(x=>x[1]).join('');
- return topo('Resumo')+`<div class="wk"><button class="btn" data-a="resSem" data-d="${add(b,-7)}" aria-label="Semana anterior">‹</button><p>${br(a)} a ${br(b)}</p><button class="btn" data-a="resSem" data-d="${pb}" aria-label="Próxima semana">›</button></div>
-<div class="msg rs"><b>${!L.length?'Sem aulas nesta semana':nf?`${pl(nf,'falta','faltas')} em ${pl(L.length,'aula','aulas')}`:`Nenhuma falta em ${pl(L.length,'aula','aulas')}`}</b></div>
+ return topo('Resumo',0,s)+`<div class="wk"><button class="btn" data-a="resSem" data-d="${add(b,-7)}" aria-label="Semana anterior">‹</button><p>${br(a)} a ${br(b)}</p><button class="btn" data-a="resSem" data-d="${pb}" aria-label="Próxima semana">›</button></div>
+<div class="msg rs"><b>${!L.length?'Sem aulas nesta semana':nf?`${pl(nf,'falta','faltas')} em ${pl(L.length,'aula','aulas')}`:fut?`${pl(L.length,'aula','aulas')} nesta semana`:`Nenhuma falta em ${pl(L.length,'aula','aulas')}`}</b></div>
 ${bl('Faltas por matéria',mats,'Nenhuma matéria teve aula.')}
 ${bl('Provas e entregas',feito,'Nenhuma nesta semana.')}
 ${bl('Feriados',fer(a,b).map(x=>li(FE,E(x.n),brw(x.d))).join(''),'Nenhum nesta semana.')}
 <h2 class="px">Próxima semana</h2><p class="mute">${br(pa)} a ${br(pb)}, ${N.length?pl(N.length,'aula','aulas'):'sem aulas'}</p>
 ${bl('O que vem',vem,'Nenhuma prova, entrega ou feriado.')}${jogo(b,s)}`};
-function navega(){const[v,d]=rota();if(v==='resumo'&&okD(S(d))){const id=Object.keys(sems).find(k=>sems[k].ini<=d&&d<=add(sems[k].fim,6));if(id&&id!==curId()){cfg.atual=id;salva()}}if(v==='faltas'&&okD(S(d))){const id=Object.keys(sems).find(k=>sems[k].ini<=d&&d<=sems[k].fim);if(id&&id!==curId()){cfg.atual=id;salva()}mes=d.slice(0,7);render();const x=$('d-'+d);if(x){x.scrollIntoView({block:'center'});return}}else render();scrollTo(0,0)}
+function navega(){novoDia();$('aviso').hidden=true;const[v,d]=rota();if(v==='faltas'&&okD(S(d))){const id=Object.keys(sems).find(k=>sems[k].ini<=d&&d<=sems[k].fim);if(id&&id!==curId()){cfg.atual=id;salva()}mes=d.slice(0,7);render();const x=$('d-'+d);if(x){x.scrollIntoView({block:'center'});return}}else render();scrollTo(0,0)}
 function ligaApp(){if(!('serviceWorker'in navigator))return;const tinha=navigator.serviceWorker.controller;navigator.serviceWorker.register('/sw.js').then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{});let foi=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!foi&&!ras&&!$('dlg').open){foi=true;try{sessionStorage.setItem('pula','1')}catch(e){}location.reload()}});
  navigator.serviceWorker.addEventListener('message',e=>{const h=S(e.data?.hash);if(!/^#[\w:-]{0,60}$/.test(h))return;if(location.hash===h)navega();else location.hash=h});
  // ao abrir: reenvia se algo mudou ou se faz mais de um dia, para a lista nunca acabar
@@ -1209,24 +1209,45 @@ function porMateria(s){const m=mat(s,matSel)||s.mats[0];if(m)matSel=m.id;
  return `<section><h2>Configuração por matéria</h2><div class="form"><label class="ck"><input type="checkbox" id="c-porMat" data-c="porMat" ${cfg.porMat?'checked':''}>Permitir configuração por matéria</label>${!cfg.porMat?'':!m?'<p class="empty">Adicione matérias na Grade primeiro.</p>':`<div class="msg form" style="margin:0"><label class="fl">Matéria do ${E(s.nome)}<select id="m-sel" data-c="matSel">${s.mats.map(x=>`<option value="${E(x.id)}" ${x===m?'selected':''}>${E(x.cod+(x.nome?' '+x.nome:''))}</option>`).join('')}</select></label>
 <div class="fl">Cor<div class="hex"><input type="color" data-c="mt" data-k="cor" value="${m.cor}" aria-label="Cor"><input id="m-cor" data-c="mt" data-k="cor" value="${m.cor}" maxlength="9" aria-label="Cor em hex"></div></div>
 <div class="two">${m.limT==='n'?c('lim','Máximo de faltas',m.lim,'Quantas'):c('lim','Presença mínima',m.lim,fN(cfg.pres))}<label class="fl">Contado em<select id="m-limT" data-c="mt" data-k="limT"><option value="pr">% de presença</option><option value="n" ${m.limT==='n'?'selected':''}>número de faltas</option></select></label></div>
-<div class="two">${c('perto','Alertar com',m.perto,m.pertoT===cfg.pertoT?fN(cfg.perto):fN(pePad(m.pertoT,presDe(m))))}${selPerto('m-pertoT','data-c="mt" data-k="pertoT"',m.perto===''?cfg.pertoT:m.pertoT)}</div>
+<div class="two">${c('perto','Alertar com',m.perto,m.pertoT===cfg.pertoT?fN(cfg.pertoT==='p'&&cfg.perto<presDe(m)?pePad('p',presDe(m)):cfg.perto):fN(pePad(m.pertoT,presDe(m))))}${selPerto('m-pertoT','data-c="mt" data-k="pertoT"',m.perto===''?cfg.pertoT:m.pertoT)}</div>
 <div class="two">${c('dur','Duração da aula (min)',m.dur,cfg.dur,'inputmode="numeric"')}${c('cred','Créditos',m.cred,'0','inputmode="numeric"')}</div>
 <div class="two">${c('media','Média para passar',m.media,fN(cfg.media))}${c('max','Nota máxima',m.max,fN(cfg.max))}</div>
 ${c('sala','Sala geral',m.sala,'','')}<label class="ck"><input type="checkbox" id="m-salaD" data-c="mt" data-k="salaD" ${m.salaD?'checked':''}>Distribuição de salas avançada</label>${m.salaD?camposSala(s,m,true,w=>`id="m-sala${w}" data-c="mt" data-k="sala${w}"`):''}${c('prof','Professor ou professora',m.prof,'','')}
 <p class="sm mute">${(r=>`Limite: ${pl(r.max,'falta','faltas')} em ${pl(r.tot,'aula','aulas')}`)(resumo(s).find(r=>r.m===m))}</p><div class="act" style="margin:0"><button class="btn" data-a="limpaM">Voltar aos valores gerais</button></div></div>`}</div></section>`}
 const opc=(l,v,vz)=>`<option value="">${vz}</option>`+l.map(x=>`<option ${x===v?'selected':''}>${E(x)}</option>`).join('');
 function lugar(){return `<label class="fl">Faculdade<input id="c-fac" data-c="fac" maxlength="80" value="${E(cfg.fac==='Outra'?'':cfg.fac)}"></label><div class="two"><label class="fl">Estado<select data-c="uf">${opc(Object.keys(UF).sort(),cfg.uf,'Escolha')}</select></label><label class="fl">Cidade<select data-c="cid">${opc(Object.keys(CID).filter(c=>!cfg.uf||CID[c][0]===cfg.uf),cfg.cid,'Outra cidade')}</select></label></div>`}
-function render(){const s=cur(),v=view();
- $('nav').innerHTML=s?Object.keys(V).map(k=>`<a href="#${k}" ${k===({avisos:'ajustes',resumo:'inicio'}[v]||v)?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${V[k][1]}"/></svg>${V[k][0]}</a>`).join(''):'';$('nav').hidden=!s;
- if(!s){$('app').innerHTML=`<h1>Monte seu semestre</h1><div class="form" style="margin-top:20px">${lugar()}<div class="act"><button class="btn pri" data-a="novosem">Criar primeiro semestre</button><button class="btn" data-a="imp">Já tenho um backup</button></div></div>`;return}
- $('app').innerHTML=T[v](s);document.querySelectorAll('[data-meio]').forEach(c=>c.indeterminate=true)}
+// durante um 'change' a tela é ajustada no lugar, sem trocar os elementos: o toque em andamento e o foco continuam valendo
+let suave=null;
+const igual=(x,y)=>x.nodeName===y.nodeName&&(x.nodeType!==1||x.id===y.id&&['a','c','id','k','d'].every(k=>x.dataset[k]===y.dataset[k]));
+function ajusta(x,y){
+ if(x.nodeType!==1){if(x.data!==y.data)x.data=y.data;return}
+ for(const a of [...x.attributes])if(!y.hasAttribute(a.name)&&a.name!=='open')x.removeAttribute(a.name);
+ for(const a of y.attributes)if(x.getAttribute(a.name)!==a.value)x.setAttribute(a.name,a.value);
+ const A=[...x.childNodes],B=[...y.childNodes],n=Math.min(A.length,B.length);let i=0,j=0;
+ while(i<n&&igual(A[i],B[i]))i++;while(j<n-i&&igual(A.at(-1-j),B.at(-1-j)))j++;
+ const ref=A[A.length-j]||null,pares=[...A.slice(0,i).map((a,k)=>[a,B[k]]),...A.slice(A.length-j).map((a,k)=>[a,B[B.length-j+k]])];
+ A.slice(i,A.length-j).forEach(a=>a.remove());B.slice(i,B.length-j).forEach(b=>x.insertBefore(b,ref));pares.forEach(p=>ajusta(...p));
+ if(/^(INPUT|SELECT|TEXTAREA)$/.test(x.nodeName)&&(x===suave||x!==document.activeElement)){if(x.type==='checkbox'){x.checked=y.checked;x.indeterminate=false}else if(x.value!==y.value)x.value=y.value}}
+function poeTela(el,h){if(suave&&el.dataset.v===view()){const n=el.cloneNode(false);n.innerHTML=h;ajusta(el,n)}else el.innerHTML=h;el.dataset.v=view()}
+let diaV=hoje();const novoDia=()=>{if(diaV!==hoje()){diaV=hoje();sem0=mes=''}};
+const semRes=()=>{const d=S(rota()[1]),ok=s=>s.ini<=d&&d<=add(s.fim,6),c=cur();return !okD(d)||ok(c)?c:Object.values(sems).find(ok)||c}; // semestre da semana do resumo, sem trocar o ativo
+function render(){novoDia();const s=cur(),v=view();
+ poeTela($('nav'),s?Object.keys(V).map(k=>`<a href="#${k}" ${k===({avisos:'ajustes',resumo:'inicio'}[v]||v)?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${V[k][1]}"/></svg>${V[k][0]}</a>`).join(''):'');$('nav').hidden=!s;
+ if(!s){poeTela($('app'),`<h1>Monte seu semestre</h1><div class="form" style="margin-top:20px">${lugar()}<div class="act"><button class="btn pri" data-a="novosem">Criar primeiro semestre</button><button class="btn" data-a="imp">Já tenho um backup</button></div></div>`);return}
+ poeTela($('app'),T[v](v==='resumo'?semRes():s));document.querySelectorAll('[data-meio]').forEach(c=>c.indeterminate=true)}
 // rascunho: ras guarda tudo como estava antes da primeira mudança; nada é gravado nem enviado até Salvar
-let ras=null,rasV='';const foto=()=>JSON.stringify({cfg,sems});
+let ras=null,rasV='',ult='',edR=false;const foto=()=>JSON.stringify({cfg,sems});
 const barra=v=>{$('sv').hidden=!v;document.body.classList.toggle('ras',v)};
-const rascunha=()=>{if(!ras&&cur()){ras=foto();rasV=location.hash}},confere=()=>{if(ras===foto())ras=null;barra(!!ras)};
+const rascunha=()=>{if(!ras&&cur()){ras=ult=foto();rasV=location.hash}},confere=()=>{if(ras===foto())ras=null;barra(!!ras)};
 const grava=()=>{ras=null;barra(false);salva()},descarta=()=>{if(ras){const j=JSON.parse(ras);cfg=nCfg(j.cfg);sems=j.sems}ras=null;barra(false);if(env.pend)agendaEnvio()};
 const editavel=t=>{const c=t.dataset?.c;return ['cfg','jg','porMat','pertoT','sep','av','mt','ini','fim'].includes(c)||view()==='ajustes'&&['fac','uf','cid'].includes(c)};
-const mud=()=>{if(!ras)salva();render();barra(!!ras)};
+// leva para r só o que mudou de b para a; listas casam pelo id
+function leva(r,b,a){const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y),ob=x=>x&&typeof x==='object';if(eq(a,b))return r;if(!ob(a)||!ob(b)||!ob(r))return a;
+ if(Array.isArray(a)){const em=(l,x)=>l.find(y=>y?.id===x.id);if(![a,b,r].every(l=>Array.isArray(l)&&l.every(x=>x?.id)))return a;
+  return [...r.filter(x=>em(a,x)||!em(b,x)).map(x=>em(a,x)&&em(b,x)?leva(x,em(b,x),em(a,x)):x),...a.filter(x=>!em(b,x)&&!em(r,x))]}
+ const o={...r};for(const k of new Set([...Object.keys(a),...Object.keys(b)])){if(!Object.hasOwn(a,k))delete o[k];else if(!Object.hasOwn(b,k)||!Object.hasOwn(r,k)){if(!eq(a[k],b[k]))o[k]=a[k]}else o[k]=leva(r[k],b[k],a[k])}return o}
+// com rascunho aberto, o que tem Salvar próprio (prova, trabalho, falta) grava na hora e o rascunho segue pendente
+const mud=()=>{if(!ras)salva();else if(!edR){ras=JSON.stringify(leva(JSON.parse(ras),JSON.parse(ult||ras),JSON.parse(foto())));ult=foto();salva()}render();barra(!!ras)};
 
 /* ---------- janelas ---------- */
 let onOk=null,onDel=null;
@@ -1263,7 +1284,7 @@ function fSem(){const y=new Date().getFullYear()+(new Date().getMonth()>10?1:0),
  form('Novo semestre',[{k:'nome',l:'Nome',v:(n+1)+'º semestre',n:40},{k:'ano',l:'Ano',v:y,n:4,x:'inputmode="numeric"'},{k:'p',l:'Período',t:'sel',v:new Date().getMonth()>4&&new Date().getMonth()<11?2:1,o:[[1,'1º do ano'],[2,'2º do ano']]},...(n?[{k:'cp',l:'Matérias',t:'sel',v:'',o:[['','Começar vazio'],['1','Copiar a grade do semestre aberto']]}]:[])],v=>{
   const a=+v.ano;if(!/^20\d\d$/.test(v.ano))return err('Escreva o ano com quatro números.');const b=cur(),s=nSem({nome:v.nome,ini:a+(v.p==1?'-03-01':'-08-01'),fim:a+(v.p==1?'-07-03':'-12-10')});
   poeAnos(s);if(v.cp&&b){s.mats=structuredClone(b.mats);s.grade={...b.grade}}
-  const id='sem-'+rid();sems[id]=s;cfg.atual=id;mes='';mud(id,'config');setTimeout(()=>{location.hash='datas'},0)},null,'Criar')}
+  const id='sem-'+rid();sems[id]=s;cfg.atual=id;sem0=mes='';mud(id,'config');setTimeout(()=>{location.hash='datas'},0)},null,'Criar')}
 const AC={
  fecha,apaga(){const f=onDel;if(f)f()},novosem:fSem,
  semestres(){const c=curId();janela('Semestres',Object.keys(sems).sort((a,b)=>sems[a].ini<sems[b].ini?1:-1).map(k=>`<div class="row"><button type="button" class="btn g ${k===c?'pri':''}" style="text-align:left" data-a="troca" data-id="${E(k)}">${E(sems[k].nome)}<br><small>${br(sems[k].ini)}/${sems[k].ini.slice(0,4)} a ${br(sems[k].fim)}/${sems[k].fim.slice(0,4)}</small></button><button type="button" class="btn" data-a="edsem" data-id="${E(k)}">Editar</button></div>`).join('')+'<button type="button" class="btn" data-a="novosem">Novo semestre</button>',null)},
@@ -1274,7 +1295,7 @@ const AC={
  mes(b){mes=b.dataset.m;render()},
  aula(b){const s=cur(),{w,z,d}=b.dataset,m=mat(s,s.grade[w+'-'+z]),r=resumo(s).find(x=>x.m===m),k=d+'|'+z,sala=salaDe(m,w),fe=s.fer.find(f=>f.on&&f.d===d),fo=d<s.ini||d>s.fim||fe,pa=s.avs.filter(a=>a.m===m.id&&a.d>=hoje()).sort((a,c)=>a.d<c.d?-1:1)[0];
   const h=z;
-  janela(m.cod+(m.nome?' '+m.nome:''),`<p>${brw(d)}, ${h} às ${hora(h,opt(m,'dur'))}${sala?', sala '+E(sala):''}</p>${m.prof?`<p class="mute">${E(m.prof)}</p>`:''}<p>${r.f} de ${r.max} faltas usadas.</p>${pa?`<p>Próxima avaliação: ${E(pa.n)}, ${brw(pa.d)}.</p>`:''}${fo?`<p class="mute">${fe?'Sem aula: '+E(fe.n):'Fora do período de aulas'}.</p>`:`<label class="ck"><input type="checkbox" id="f-ft" ${s.faltas[k]===m.id?'checked':''}>Faltei nesta aula</label>`}`,fo?null:()=>{const q=resumo(s);if($('f-ft').checked)s.faltas[k]=m.id;else delete s.faltas[k];mud();const al=alerta(s,q);if(al)avisa(al)})},
+  janela(m.cod+(m.nome?' '+m.nome:''),`<p>${brw(d)}, ${h} às ${hora(h,opt(m,'dur'))}${sala?', sala '+E(sala):''}</p>${m.prof?`<p class="mute">${E(m.prof)}</p>`:''}<p>${r.f} de ${r.max} faltas usadas.</p>${pa?`<p>Próxima avaliação: ${E(pa.n)}, ${brw(pa.d)}.</p>`:''}${fo?`<p class="mute">${fe?'Sem aula: '+E(fe.n):'Fora do período de aulas'}.</p>`:`<label class="ck"><input type="checkbox" id="f-ft" ${s.faltas[k]===m.id?'checked':''}>Faltei nesta aula</label>`}`,fo?null:()=>{const q=resumo(s);if($('f-ft').checked)s.faltas[k]=m.id;else delete s.faltas[k];mud();const al=alerta(s,q);if(al)avisa(al);else $('aviso').hidden=true})},
  cel(b){const s=cur(),w=b.dataset.w,z0=b.dataset.z,k0=w+'-'+z0,a=mat(s,s.grade[k0])?s.grade[k0]:'';
   const poe=(h,id)=>{const k=w+'-'+h;if(a){delete s.grade[k0];if(h!==z0&&id===a)for(const f of Object.keys(s.faltas))if(f.endsWith('|'+z0)&&s.faltas[f]===a&&dt(f.slice(0,10)).getDay()==w){delete s.faltas[f];s.faltas[f.slice(0,11)+h]=a}}s.grade[k]=id};
   form((a?'Aula de ':'Nova aula, ')+DN[w],[{k:'m',l:'Matéria',t:'sel',v:a||s.mats[0]?.id||'+',o:[...optM(s),['+','Nova matéria…']]},{k:'h',l:'Começa às',t:'time',v:z0}],v=>{
@@ -1291,19 +1312,23 @@ const AC={
  padrao(){const av=view()==='avisos';confirma('Voltar ao padrão?',av?'Todos os avisos voltam aos horários de fábrica. Seus períodos de matrícula continuam.':'Voltam ao padrão: presença mínima, alerta de faltas, duração da aula, linhas da grade, média, nota máxima e brincadeiras. A configuração por matéria é desligada. Seu nome, faculdade, matérias, faltas e notas continuam.',()=>{
   if(av)cfg.av=nAv({matr:{datas:cfg.av.matr.datas}});else{if(Object.values(sems).some(s=>s.avs.some(a=>a.nota>CFG0.max)))return err('Você tem nota maior que 10. Mude essa nota antes de voltar ao padrão.');for(const k of ['pres','perto','pertoT','dur','sep','media','max','porMat'])cfg[k]=CFG0[k];for(const k in JG)cfg.jogos[k]=true}
   grava();render();avisa('Tudo voltou ao padrão.',1)})},
- limpaM(){rascunha();const m=mat(cur(),matSel);Object.assign(m,{lim:'',limT:'pr',perto:'',pertoT:'a',dur:'',media:'',max:''});mud();confere()},
+ limpaM(){rascunha();edR=true;const m=mat(cur(),matSel);Object.assign(m,{lim:'',limT:'pr',perto:'',pertoT:'a',dur:'',media:'',max:''});mud();edR=false;ult=foto();confere()},
  exp(){janela('Backup',campo({k:'bk',l:'Copie e guarde este texto',t:'area',v:JSON.stringify({cfg,sems})})+'<button type="button" class="btn" data-a="copia">Copiar</button>',null)},
  copia(b){navigator.clipboard.writeText($('f-bk').value).then(()=>b.textContent='Copiado').catch(()=>{$('f-bk').select();err('Selecione o texto e copie.')})},
- imp(){form('Restaurar backup',[{k:'bk',l:'Cole o texto do backup. Ele substitui o que está aqui.',t:'area',v:''}],v=>{let j;if(v.bk.length>2e6)return err('Esse texto é grande demais para ser um backup.');try{j=O(JSON.parse(v.bk))}catch(e){}if(!j||Object.keys(O(j.sems)).length>40||!Object.keys(O(j.sems)).length||!Object.keys(j.sems).every(k=>/^sem-[\w-]{1,40}$/.test(k)))return err('Esse texto não é um backup do StudyHub.');const v0=Object.keys(sems);carrega(j);sem0=mes='';mud('config',...new Set([...v0,...Object.keys(sems)]))},null,'Restaurar')}
+ imp(){form('Restaurar backup',[{k:'bk',l:'Cole o texto do backup. Ele substitui o que está aqui.',t:'area',v:''}],v=>{let j;if(v.bk.length>2e6)return err('Esse texto é grande demais para ser um backup.');try{j=O(JSON.parse(v.bk))}catch(e){}if(!j||Object.keys(O(j.sems)).length>40||!Object.keys(O(j.sems)).length||!Object.keys(j.sems).every(k=>/^sem-[\w-]{1,40}$/.test(k)))return err('Esse texto não é um backup do StudyHub.');const v0=Object.keys(sems);ras=null;carrega(j);sem0=mes='';mud('config',...new Set([...v0,...Object.keys(sems)]))},null,'Restaurar')}
 };
+// segundo toque no mesmo lugar logo depois de uma janela fechar não vale para o que está atrás dela
+let fechou=0,toque=[-99,-99];$('dlg').addEventListener('close',()=>fechou=performance.now());
+document.addEventListener('click',e=>{if(e.isTrusted&&e.clientX+e.clientY>0){const p=[e.clientX,e.clientY],r=performance.now()-fechou<400&&Math.hypot(p[0]-toque[0],p[1]-toque[1])<20;toque=p;if(r){e.preventDefault();e.stopImmediatePropagation()}}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)AC[b.dataset.a](b)});
 document.addEventListener('input',e=>{const t=e.target;if(cur()&&editavel(t))barra(true);if(t.dataset.par)$(t.dataset.par).value=t.value;if('hex'in t.dataset&&hx(t.value))t.previousElementSibling.value=t.value});
+const passa=()=>Object.values(sems).some(s=>Object.keys(s.grade).some(k=>{const m=mat(s,s.grade[k]);return m&&mi(k.slice(2))+opt(m,'dur')>1440})),PASSA='Com essa duração, uma aula da grade passaria da meia-noite.';
 const CG={
  dia(t,s){const q=resumo(s);aulas(s).filter(a=>a.d===t.dataset.d).forEach(a=>{if(t.checked)s.faltas[a.k]=a.m;else delete s.faltas[a.k]});return alerta(s,q)},
  falta(t,s){const q=resumo(s);if(t.checked)s.faltas[t.dataset.k]=t.dataset.m;else delete s.faltas[t.dataset.k];return alerta(s,q)},
  fer(t,s){s.fer.find(f=>f.id===t.dataset.id).on=t.checked},
  trab(t,s){s.trabs.find(f=>f.id===t.dataset.id).ok=t.checked},
- ini(t,s){const e=perS(t.value,s.fim);if(e)return e;s.ini=t.value;sem0='';poeAnos(s)},fim(t,s){const e=perS(s.ini,t.value);if(e)return e;s.fim=t.value;sem0='';poeAnos(s)},
+ ini(t,s){const i=t.value;if(!okD(i))return perS(i,s.fim);if(perS(i,s.fim))s.fim=add(i,Math.round((dt(s.fim)-dt(s.ini))/864e5));s.ini=i;sem0='';poeAnos(s)},fim(t,s){const e=perS(s.ini,t.value);if(e)return e;s.fim=t.value;sem0='';poeAnos(s)},
  nota(t,s){const v=t.value.trim(),a=s.avs.find(a=>a.id===t.dataset.id),f=[0,opt(mat(s,a.m),'max')],n=v?le(v,f):'';if(v&&isNaN(n))return 'Nota: use '+faixa(f)+'.';a.nota=n},
  mt(t,s){const m=mat(s,matSel),k=t.dataset.k,v=t.value.trim();if(k==='salaD'){m.salaD=t.checked;return}if(/^sala\d$/.test(k)){const x=tx(v,20);if(x)m.salas[k[4]]=x;else delete m.salas[k[4]];return}if(k==='sala'||k==='prof'){m[k]=tx(v,k==='sala'?20:60);return}
   if(k==='limT'){m.limT=v==='n'?'n':'pr';m.lim='';return}
@@ -1312,23 +1337,24 @@ const CG={
   if(k==='cor'){const c=corN(v);if(!c)return COR;m.cor=c;return}
   if(!v){m[k]=k==='cred'?0:'';if(opt(m,'media')>opt(m,'max')){m.media='';m.max='';return 'A média passaria da nota máxima, então as duas voltaram ao valor geral.'}return}
   const f=fxM(s,m,k),n=le(v,f);if(isNaN(n))return k==='lim'&&m.limT==='n'?`Máximo de faltas: use ${faixa(f)}, que é o total de aulas dela.`:`Use ${faixa(f)}.`;
-  if(k==='max'&&s.avs.some(a=>a.m===m.id&&a.nota>n))return 'Já existe uma nota maior que essa.';if(k==='max'&&opt(m,'media')>n)return 'A nota máxima não pode ser menor que a média para passar.';m[k]=n}};
+  if(k==='max'&&s.avs.some(a=>a.m===m.id&&a.nota>n))return 'Já existe uma nota maior que essa.';if(k==='max'&&opt(m,'media')>n)return 'A nota máxima não pode ser menor que a média para passar.';const o=m[k];m[k]=n;if(k==='dur'&&n>(o||cfg.dur)&&passa()){m[k]=o;return PASSA}}};
 const fxM=(s,m,k)=>k==='media'?[0,opt(m,'max')]:k==='lim'&&m.limT==='n'?[0,resumo(s).find(r=>r.m===m).tot||LM.limN[1],1]:k==='lim'?LM.pres:k==='perto'?(m.pertoT==='p'?[presDe(m),100]:LM.pertoA):LM[k]; // faixa aceita por matéria
 const CC={
  ...CCAV,
  cfg(t){const k=t.dataset.k,v=t.value;if(typeof CFG0[k]!=='number'){cfg[k]=tx(v,k==='nome'?30:80);return}
   const f=k==='media'?[0,cfg.max]:k==='perto'?(cfg.pertoT==='p'?[cfg.pres,100]:LM.pertoA):LM[k],n=le(v,f);if(isNaN(n))return t.closest('label').firstChild.textContent+': use '+faixa(f)+'.';
   if(k==='max'&&cfg.media>n)return 'A nota máxima não pode ser menor que a média para passar.';
-  if(k==='max'&&Object.values(sems).some(s=>s.avs.some(a=>a.nota>n&&!(cfg.porMat&&mat(s,a.m)?.max))))return 'Já existe uma nota maior que essa.';cfg[k]=n;if(k==='pres'&&cfg.pertoT==='p'&&cfg.perto<n)cfg.perto=pePad('p',n)},
+  if(k==='max'&&Object.values(sems).some(s=>s.avs.some(a=>a.nota>n&&!(cfg.porMat&&mat(s,a.m)?.max))))return 'Já existe uma nota maior que essa.';const o=cfg[k];cfg[k]=n;if(k==='dur'&&n>o&&passa()){cfg[k]=o;return PASSA}if(k==='pres'&&cfg.pertoT==='p'&&cfg.perto<n)cfg.perto=pePad('p',n)},
  pertoT(t){cfg.pertoT=t.value==='p'?'p':'a';cfg.perto=pePad(cfg.pertoT,cfg.pres)},
  jg(t){cfg.jogos[t.dataset.k]=t.checked},porMat(t){cfg.porMat=t.checked},sep(t){if([30,60,120,180,240].includes(+t.value))cfg.sep=+t.value},
  fac(t){cfg.fac=tx(t.value,80)},
  uf(t){cfg.uf=t.value;if(CID[cfg.cid]?.[0]!==t.value)cfg.cid='';trocaLocal()},cid(t){cfg.cid=t.value;if(CID[t.value])cfg.uf=CID[t.value][0];trocaLocal()}};
 document.addEventListener('focusout',()=>setTimeout(()=>{const t=document.activeElement;if(!ras&&!(editavel(t)&&'defaultValue'in t&&t.value!==t.defaultValue))barra(false)},300));
-document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;if(!c)return;if(c==='matSel'){matSel=t.value;render();$('m-sel').focus({preventScroll:true});return}let er;if(editavel(t))rascunha();
+document.addEventListener('change',e=>{suave=e.target;try{muda(e)}finally{suave=null;edR=false}});
+function muda(e){const t=e.target,c=t.dataset.c;if(!c)return;if(c==='matSel'){matSel=t.value;render();$('m-sel').focus({preventScroll:true});return}let er;if(editavel(t)){rascunha();edR=true}
  if(CC[c]){er=CC[c](t);if(typeof er==='string')render();else if(cur())mud('config');else render()}else if(CG[c]){er=CG[c](t,cur());mud();}
- confere();if(typeof er==='string')avisa(er);else $('aviso').hidden=true;
- if(t.id&&$(t.id)&&e.isTrusted&&document.activeElement===document.body)$(t.id).focus({preventScroll:true})});
+ if(edR)ult=foto();confere();if(typeof er==='string')avisa(er);else $('aviso').hidden=true;
+ if(t.id&&!t.isConnected&&$(t.id)&&e.isTrusted&&document.activeElement===document.body)$(t.id).focus({preventScroll:true})}
 addEventListener('hashchange',()=>{if($('dlg').open)$('dlg').close();
  if(ras&&location.hash!==rasV){janela('Salvar as mudanças?','<p>Você mudou configurações e ainda não salvou.</p>',()=>{grava();setTimeout(navega,0)},'Salvar',()=>{descarta();$('dlg').close();navega()},'Descartar');$('dlg').querySelector('[data-a=fecha]').remove();return}
  navega()});

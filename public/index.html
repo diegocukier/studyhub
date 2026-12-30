@@ -43,6 +43,8 @@ nav{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--pn);border-top:1p
 nav a{flex:1;max-width:120px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mute);text-decoration:none;font:600 13px "Sofia Sans Condensed","Arial Narrow",sans-serif}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{color:var(--ac)}
+/* iPhone, app instalado: numa página curta o iOS encolhe a tela pela altura da barra de status e a barra de baixo sobe; a página sempre um pouco maior evita isso */
+@media(display-mode:standalone){html{min-height:calc(100% + env(safe-area-inset-top,0px) + 1px)}body{min-height:calc(100vh + 1px)}}
 .wk{display:flex;align-items:center;gap:8px;margin-bottom:8px}.wk p{flex:1;text-align:center;font-weight:600}
 .wk .btn{width:44px;padding:0}
 .grid{display:grid;gap:4px}

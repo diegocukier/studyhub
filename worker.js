@@ -108,7 +108,7 @@ export default {
     const u = new URL(req.url), obj = n => env.AVISOS.get(env.AVISOS.idFromName(n));
     if (!u.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (u.pathname === '/api/chave' && req.method === 'GET') return json({ chave: (await obj('chave').chave()).pub });
-    if (u.pathname === '/api/estado' && ativo()) return json(await obj('registro').estado()); // temporário: só contagens, nada do aparelho
+    if (u.pathname === '/api/estado' && ativo()) return json(await obj('registro').estado().catch(e => ({ falha: String(e?.stack || e) }))); // temporário: só contagens, nada do aparelho
     if (req.method !== 'POST' || (req.headers.get('Origin') && req.headers.get('Origin') !== u.origin)) return json({ erro: 'não permitido' }, 405);
     const t = await req.text();
     let b; try { b = JSON.parse(t) } catch { }
@@ -116,10 +116,10 @@ export default {
     const o = obj('ap:' + b.id);
     if (u.pathname === '/api/avisos') {
       if (!subOk(b.sub) || !Array.isArray(b.lista) || b.lista.length > MAX_ITENS || !b.lista.every(itemOk)) return json({ erro: 'pedido inválido' }, 400);
-      await obj('registro').registra(b.id); // temporário
+      await obj('registro').registra(b.id).catch(() => {}); // temporário
       return json({ guardados: await o.guarda(b.sub, b.lista, u.origin) });
     }
-    if (u.pathname === '/api/desligar') { await o.desliga(); await obj('registro').tira(b.id); return json({ ok: true }) }
+    if (u.pathname === '/api/desligar') { await o.desliga(); await obj('registro').tira(b.id).catch(() => {}); return json({ ok: true }) }
     return json({ erro: 'não existe' }, 404);
   }
 };
